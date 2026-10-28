@@ -1,0 +1,1 @@
+export default function Page() { return ( <div className='container mx-auto px-4 py-20 text-center'><h1 className='text-4xl font-heading font-bold mb-4'>PAGE</h1><p className='text-muted-foreground'>This page is currently under development.</p></div> ); }

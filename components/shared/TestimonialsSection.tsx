@@ -1,0 +1,1 @@
+export default function TestimonialsSection() { return ( <div className='p-8 border border-dashed border-border rounded-lg text-center'><p className='text-muted-foreground'>TestimonialsSection Component Placeholder</p></div> ); }

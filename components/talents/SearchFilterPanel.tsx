@@ -1,0 +1,1 @@
+export default function SearchFilterPanel() { return ( <div className='p-8 border border-dashed border-border rounded-lg text-center'><p className='text-muted-foreground'>SearchFilterPanel Component Placeholder</p></div> ); }
