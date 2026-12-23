@@ -5,6 +5,10 @@ export type Talent = {
   slug: string;
   category: 'model' | 'actress' | 'both';
   biography: string;
+  specialties?: string[];
+  languages?: string[];
+  availability?: 'Available' | 'On Set' | 'International Tour';
+  location?: string;
   stats: {
     height: string;
     bust: string;
@@ -32,6 +36,8 @@ export type Work = {
   talentName: string;
   talentId?: string;
   description: string;
+  location?: string;
+  deliverables?: string[];
 };
 
 export type News = {
@@ -40,9 +46,20 @@ export type News = {
   slug: string;
   date: string;
   category: 'announcement' | 'event' | 'work';
+  categoryLabel?: string;
   content: string;
+  paragraphs?: string[];
   thumbnail: string;
   readTime?: string;
+};
+
+export type Testimonial = {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  project: string;
 };
 
 export type Inquiry = {
@@ -66,4 +83,3 @@ export type Inquiry = {
     hips?: string;
   };
 };
-

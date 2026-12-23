@@ -3,14 +3,11 @@
 import React, { useState } from 'react';
 import { 
   Building2, 
-  Mail, 
   Phone, 
   MapPin, 
   Clock, 
   Send, 
   CheckCircle2, 
-  Sparkles,
-  HelpCircle,
   ExternalLink
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,11 +24,13 @@ export default function ContactPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [ticketRef, setTicketRef] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 1000));
+    setTicketRef(`SERINA-MSG-${Math.floor(100000 + Math.random() * 900000)}`);
     setIsSubmitting(false);
     setIsSuccess(true);
   };
@@ -40,8 +39,8 @@ export default function ContactPage() {
     <div className="container mx-auto px-4 py-16 max-w-6xl">
       {/* Header */}
       <div className="text-center mb-16 animate-in fade-in duration-700">
-        <span className="text-primary font-semibold tracking-widest uppercase text-sm mb-3 inline-flex items-center gap-2">
-          <Sparkles className="w-4 h-4" /> Global Headquarters & Liaison
+        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-xs mb-3 block">
+          Global Headquarters &amp; Liaison
         </span>
         <h1 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tight">
           Connect with Serina
@@ -133,7 +132,7 @@ export default function ContactPage() {
                   Thank you for contacting Serina Entertainment. Your message has been routed to our corporate relations office.
                 </p>
                 <p className="text-xs text-muted-foreground font-mono">
-                  Ticket Reference: SERINA-MSG-{Math.floor(100000 + Math.random() * 900000)}
+                  Ticket Reference: {ticketRef}
                 </p>
                 <Button
                   variant="outline"

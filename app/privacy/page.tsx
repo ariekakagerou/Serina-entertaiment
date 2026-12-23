@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default function PrivacyPage() {
   return (
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-heading font-bold text-foreground">1. Commitment to Privacy</h2>
           <p>
-            Serina Entertainment Co., Ltd. ("we," "our," or "the Agency") is dedicated to protecting the privacy and personal data of our talents, prospective auditionees, corporate partners, and site visitors in accordance with Japan's Act on the Protection of Personal Information (APPI) and international standards.
+            Serina Entertainment Co., Ltd. (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the Agency&rdquo;) is dedicated to protecting the privacy and personal data of our talents, prospective auditionees, corporate partners, and site visitors in accordance with Japan&apos;s Act on the Protection of Personal Information (APPI) and international standards.
           </p>
         </section>
 

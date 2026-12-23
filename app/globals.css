@@ -2,71 +2,83 @@
 
 @layer base {
   :root {
-    --background: #fafafa;
-    --foreground: #111111;
-    
+    --background: #faf8f5;
+    --foreground: #121011;
+
     --card: #ffffff;
-    --card-foreground: #111111;
-    
+    --card-foreground: #121011;
+
     --popover: #ffffff;
-    --popover-foreground: #111111;
-    
+    --popover-foreground: #121011;
+
     --primary: #6b1e3b;
-    --primary-foreground: #fafafa;
-    
-    --secondary: #1f2937;
-    --secondary-foreground: #fafafa;
-    
-    --muted: #e5e7eb;
-    --muted-foreground: #4b5563;
-    
+    --primary-foreground: #faf8f5;
+
+    --secondary: #efeae2;
+    --secondary-foreground: #181416;
+
+    --muted: #ece6dd;
+    --muted-foreground: #5c5458;
+
     --accent: #6b1e3b;
-    --accent-foreground: #fafafa;
-    
-    --destructive: #ef4444;
-    --destructive-foreground: #fafafa;
-    
-    --border: #e5e7eb;
-    --input: #e5e7eb;
+    --accent-foreground: #faf8f5;
+
+    --champagne: #9d7b4a;
+    --charcoal: #121011;
+    --platinum: #e8e3dc;
+
+    --destructive: #dc2626;
+    --destructive-foreground: #faf8f5;
+
+    --border: #e5ded4;
+    --input: #dfd7cc;
     --ring: #6b1e3b;
-    
-    --radius: 0.5rem;
+
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: #111111;
-    --foreground: #fafafa;
-    
-    --card: #1f2937;
-    --card-foreground: #fafafa;
-    
-    --popover: #111111;
-    --popover-foreground: #fafafa;
-    
-    --primary: #6b1e3b;
-    --primary-foreground: #fafafa;
-    
-    --secondary: #e5e7eb;
-    --secondary-foreground: #111111;
-    
-    --muted: #1f2937;
-    --muted-foreground: #9ca3af;
-    
-    --accent: #6b1e3b;
-    --accent-foreground: #fafafa;
-    
-    --destructive: #7f1d1d;
-    --destructive-foreground: #fafafa;
-    
-    --border: #1f2937;
-    --input: #1f2937;
-    --ring: #6b1e3b;
+    --background: #0b0a0b;
+    --foreground: #f7f5f2;
+
+    --card: #141214;
+    --card-foreground: #f7f5f2;
+
+    --popover: #141214;
+    --popover-foreground: #f7f5f2;
+
+    --primary: #a6305b;
+    --primary-foreground: #faf8f5;
+
+    --secondary: #1e1a1c;
+    --secondary-foreground: #f7f5f2;
+
+    --muted: #1b1719;
+    --muted-foreground: #a89fa3;
+
+    --accent: #a6305b;
+    --accent-foreground: #faf8f5;
+
+    --champagne: #c8a97e;
+    --charcoal: #0b0a0b;
+    --platinum: #e8e3dc;
+
+    --destructive: #991b1b;
+    --destructive-foreground: #faf8f5;
+
+    --border: #272124;
+    --input: #2c2529;
+    --ring: #a6305b;
   }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -75,24 +87,34 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-champagne: var(--champagne);
+  --color-charcoal: var(--charcoal);
+  --color-platinum: var(--platinum);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
-  --font-heading: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-jp: var(--font-jp-serif), var(--font-playfair), serif;
 }
 
 @layer base {
   * {
     border-color: var(--border);
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
@@ -100,12 +122,86 @@
   }
 }
 
+/* Luxury Japanese Editorial Helpers */
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* 3D Perspective & Card Backface Helpers */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* Premium Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
   animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Print Stylesheet for Comp Card PDF */
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
 }

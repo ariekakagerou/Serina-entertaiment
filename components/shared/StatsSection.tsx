@@ -1,19 +1,24 @@
-export default function StatsSection() {
-  const stats = [
-    { label: 'Talents Managed', value: '50+' },
-    { label: 'Commercial Projects', value: '200+' },
-    { label: 'Years of Excellence', value: '10' },
-    { label: 'Global Partners', value: '30+' },
-  ];
+import { AGENCY_STATS } from '@/constants';
 
+export default function StatsSection() {
   return (
-    <section className="bg-card py-16">
+    <section className="border-y border-border bg-card py-16">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
-              <p className="text-4xl md:text-5xl font-heading font-bold text-primary mb-2">{stat.value}</p>
-              <p className="text-muted-foreground text-sm uppercase tracking-widest">{stat.label}</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
+          {AGENCY_STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="text-center md:text-left py-6 md:py-2 md:px-8 first:md:pl-0 last:md:pr-0"
+            >
+              <p className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-2">
+                {stat.value}
+              </p>
+              <p className="text-foreground/90 text-xs uppercase tracking-[0.18em] font-semibold">
+                {stat.label}
+              </p>
+              <p className="text-[11px] font-mono text-muted-foreground mt-1">
+                {stat.detail}
+              </p>
             </div>
           ))}
         </div>

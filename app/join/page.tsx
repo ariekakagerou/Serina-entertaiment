@@ -2,12 +2,7 @@
 
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
   CheckCircle2, 
-  Upload, 
-  User, 
-  Mail, 
-  Phone, 
   Ruler, 
   Camera, 
   ShieldCheck, 
@@ -17,7 +12,6 @@ import {
 } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 
 export default function JoinPage() {
   const [formData, setFormData] = useState({
@@ -54,8 +48,8 @@ export default function JoinPage() {
     <div className="container mx-auto px-4 py-16 max-w-6xl">
       {/* Header */}
       <div className="text-center mb-16 animate-in fade-in duration-700">
-        <span className="text-primary font-semibold tracking-widest uppercase text-sm mb-3 inline-flex items-center gap-2">
-          <Sparkles className="w-4 h-4" /> Official Scouting & Auditions
+        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-xs mb-3 block">
+          Official Scouting &amp; Auditions
         </span>
         <h1 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tight">
           Join the Serina Roster
