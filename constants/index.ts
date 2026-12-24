@@ -11,11 +11,12 @@ export const COLORS = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Talents', href: '/talents' },
-  { label: 'Works', href: '/works' },
   { label: 'News', href: '/news' },
+  { label: 'Talent', href: '/talents' },
+  { label: 'Works', href: '/works' },
+  { label: 'Company', href: '/about' },
+  { label: 'Audition', href: '/join' },
+  { label: 'Casting', href: '/booking' },
   { label: 'Contact', href: '/contact' },
 ];
 

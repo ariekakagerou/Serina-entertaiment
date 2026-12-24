@@ -12,7 +12,7 @@ import { BRAND_JP } from '@/constants';
 const ToriiEmblem3D = dynamic(() => import('@/components/3d/ToriiEmblem3D'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full min-h-[360px] sm:min-h-[440px] flex items-center justify-center">
+    <div className="w-full h-full flex items-center justify-center">
       <div className="w-8 h-8 rounded-full border-2 border-border border-t-primary animate-spin" />
     </div>
   ),
@@ -22,14 +22,70 @@ interface HeroProps {
   featuredTalents?: Talent[];
 }
 
+const BLOB_PATH_NORM =
+  'M 0.52 0.05 C 0.76 0.03, 0.94 0.16, 0.94 0.38 C 0.94 0.52, 0.87 0.58, 0.89 0.72 C 0.91 0.88, 0.74 0.96, 0.48 0.95 C 0.22 0.94, 0.07 0.82, 0.07 0.60 C 0.07 0.38, 0.16 0.10, 0.52 0.05 Z';
+
+const BLOB_PATH_100 =
+  'M 52 5 C 76 3, 94 16, 94 38 C 94 52, 87 58, 89 72 C 91 88, 74 96, 48 95 C 22 94, 7 82, 7 60 C 7 38, 16 10, 52 5 Z';
+
 export default function Hero({ featuredTalents = [] }: HeroProps) {
-  const [stageMode, setStageMode] = useState<'3d' | 'spotlight'>('3d');
+  const [stageMode, setStageMode] = useState<'spotlight' | '3d'>('spotlight');
   const [spotlightIndex, setSpotlightIndex] = useState(0);
 
-  const activeTalent = featuredTalents[spotlightIndex];
+  const visibleTalents = featuredTalents.slice(0, 4);
+  const activeTalent = visibleTalents[spotlightIndex];
+  const showing3D = stageMode === '3d' || !activeTalent;
 
   return (
-    <section className="relative min-h-[86vh] w-full overflow-hidden bg-background border-b border-border flex items-center">
+    <section className="relative min-h-[85vh] w-full overflow-hidden bg-background border-b border-border flex items-center">
+      {/* Ambient Editorial Radial Glow & Decorative Geometric Accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,color-mix(in_srgb,var(--champagne)_13%,transparent),transparent_58%),radial-gradient(circle_at_18%_75%,color-mix(in_srgb,var(--primary)_7%,transparent),transparent_52%)]"
+      />
+
+      {/* Top-Left Minimalist Striped Square Motif */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden sm:flex items-center justify-center absolute top-8 left-6 lg:left-12 w-14 h-14 opacity-45"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(to bottom, color-mix(in srgb, var(--champagne) 45%, transparent) 0px, color-mix(in srgb, var(--champagne) 45%, transparent) 2px, transparent 2px, transparent 6px)',
+        }}
+      >
+        <span className="font-serif text-lg font-bold tracking-[0.2em] text-foreground/70">
+          SE
+        </span>
+      </div>
+
+      {/* Bottom-Left Striped Circle Accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute bottom-12 left-8 lg:left-16 w-20 h-20 rounded-full opacity-45"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(to bottom, color-mix(in srgb, var(--border) 95%, transparent) 0px, color-mix(in srgb, var(--border) 95%, transparent) 3px, transparent 3px, transparent 8px)',
+        }}
+      />
+
+      {/* Floating Minimalist Dots & Rings Across the Canvas */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute top-20 left-[30%] w-3 h-3 rounded-full border border-foreground/30"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute top-32 left-[42%] w-1.5 h-1.5 rounded-full bg-champagne/75"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none hidden md:block absolute bottom-24 left-[46%] w-4 h-4 rounded-full bg-primary/80"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute top-[46%] left-[51%] w-2.5 h-2.5 rounded-full border border-champagne/60 bg-background"
+      />
+
       {/* Vertical Japanese Typography Rail (Desktop) */}
       <div className="hidden xl:flex flex-col items-center gap-6 absolute right-6 top-1/2 -translate-y-1/2 z-20 pointer-events-none select-none">
         <div className="w-px h-16 bg-border" />
@@ -39,10 +95,11 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
         <div className="w-px h-16 bg-border" />
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Editorial Headline & Actions */}
-          <div className="lg:col-span-6 space-y-7 animate-fade-in">
+      {/* Main Hero Grid */}
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column: Airy Editorial Brand & CTAs */}
+          <div className="lg:col-span-6 space-y-6 animate-fade-in lg:pr-6">
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-champagne" />
               <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-muted-foreground">
@@ -50,8 +107,8 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
               </span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.06] tracking-tight">
+            <div className="space-y-3.5">
+              <h1 className="text-5xl sm:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
                 Defining{' '}
                 <span className="text-primary italic font-normal">Elegance</span>{' '}
                 in Motion.
@@ -61,11 +118,11 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
               </p>
             </div>
 
-            <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed font-light">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-lg leading-relaxed font-light">
               Serina Entertainment is a boutique agency in Ginza, Tokyo dedicated to representing elite female models and dramatic actresses with Japanese discipline and international reach.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/talents">
                 <Button
                   size="lg"
@@ -93,125 +150,229 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                 </Button>
               </Link>
             </div>
-
-            {/* Featured Talent Quick Switcher */}
-            {featuredTalents.length > 0 && (
-              <div className="pt-6 border-t border-border">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">
-                    Roster Index
-                  </span>
-                  <span className="text-[10px] font-mono text-muted-foreground">
-                    Select to Preview
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {featuredTalents.slice(0, 4).map((talent, idx) => {
-                    const isSelected = stageMode === 'spotlight' && spotlightIndex === idx;
-                    return (
-                      <button
-                        key={talent.id}
-                        type="button"
-                        onClick={() => {
-                          setSpotlightIndex(idx);
-                          setStageMode('spotlight');
-                        }}
-                        className={`text-left p-2.5 border transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-primary bg-primary/8'
-                            : 'border-border bg-card/40 hover:border-foreground/40'
-                        }`}
-                      >
-                        <p className="text-[10px] font-mono text-muted-foreground">0{idx + 1}</p>
-                        <p className="font-heading text-sm font-semibold truncate">
-                          {talent.name}
-                        </p>
-                        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {talent.category}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
 
-          {/* Right Column: Interactive 3D Emblem Stage / Spotlight Frame */}
-          <div className="lg:col-span-6">
-            <div className="border border-border bg-card p-4 sm:p-5">
-              {/* Stage Mode Switcher */}
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-                <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted-foreground">
-                  {stageMode === '3d' ? 'Interactive 3D Crest' : 'Editorial Spotlight'}
-                </span>
-                <div className="inline-flex border border-border bg-background p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setStageMode('3d')}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                      stageMode === '3d'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    <Box className="w-3 h-3" /> 3D Emblem
-                  </button>
-                  {activeTalent && (
-                    <button
-                      type="button"
-                      onClick={() => setStageMode('spotlight')}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-                        stageMode === 'spotlight'
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <Camera className="w-3 h-3" /> Spotlight
-                    </button>
-                  )}
-                </div>
+          {/* Right Column: Organic Blob Portrait + Floating Mini Card + Circular PICK UP! Badge */}
+          <div className="lg:col-span-6 relative flex items-center justify-center">
+            {/* Hidden SVG ClipPath definition */}
+            <svg width="0" height="0" className="absolute" aria-hidden="true">
+              <defs>
+                <clipPath id="serina-hero-blob" clipPathUnits="objectBoundingBox">
+                  <path d={BLOB_PATH_NORM} />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <div className="relative w-full max-w-[440px] sm:max-w-[490px] aspect-square mx-auto">
+              {/* Soft glow halo behind the blob */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-6 rounded-full bg-champagne/12 blur-2xl"
+              />
+
+              {/* Upper-Right Striped Circle + Champagne Dot Accent */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-1 sm:right-1 top-12 sm:top-14 z-20"
+              >
+                <span className="absolute -right-2 -top-2 w-7 h-7 rounded-full bg-champagne/55" />
+                <div
+                  className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full"
+                  style={{
+                    backgroundImage:
+                      'repeating-linear-gradient(to bottom, var(--primary) 0px, var(--primary) 3px, transparent 3px, transparent 7px)',
+                  }}
+                />
               </div>
 
-              {/* Stage Viewport */}
-              {stageMode === '3d' || !activeTalent ? (
-                <div className="relative h-[380px] sm:h-[460px] w-full flex items-center justify-center">
-                  <ToriiEmblem3D />
-                </div>
-              ) : (
-                <div className="relative h-[380px] sm:h-[460px] w-full mt-3 overflow-hidden group">
-                  <Image
-                    src={activeTalent.mainImage}
-                    alt={activeTalent.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                  <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-champagne block mb-1">
-                        {activeTalent.category} · {activeTalent.location || 'Tokyo'}
-                      </span>
-                      <h3 className="font-heading text-3xl font-bold text-white">
-                        {activeTalent.name}
-                      </h3>
-                      {activeTalent.jpName && (
-                        <p className="font-jp text-sm text-white/80 mt-0.5">
-                          {activeTalent.jpName}
-                        </p>
-                      )}
-                    </div>
-                    <Link href={`/talents/${activeTalent.id}`}>
-                      <Button
-                        size="sm"
-                        className="bg-white text-charcoal hover:bg-platinum rounded-none text-xs cursor-pointer"
-                      >
-                        3D Comp Card <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                      </Button>
-                    </Link>
+              {/* Organic Blob Visual Viewport */}
+              <div
+                className="relative w-full h-full bg-card/60"
+                style={{ clipPath: 'url(#serina-hero-blob)' }}
+              >
+                {showing3D ? (
+                  <div className="w-full h-full flex items-center justify-center bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--champagne)_12%,transparent),transparent_70%)]">
+                    <ToriiEmblem3D />
                   </div>
+                ) : (
+                  <div className="relative w-full h-full group">
+                    <Image
+                      key={activeTalent.id}
+                      src={activeTalent.mainImage}
+                      alt={activeTalent.name}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 92vw, 490px"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  </div>
+                )}
+              </div>
+
+              {/* Double Organic Contour Overlay (Solid Champagne + Dotted Rim) */}
+              <svg
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+              >
+                <path
+                  d={BLOB_PATH_100}
+                  fill="none"
+                  stroke="var(--champagne)"
+                  strokeWidth="0.7"
+                  opacity="0.85"
+                />
+                <path
+                  d={BLOB_PATH_100}
+                  fill="none"
+                  stroke="var(--primary)"
+                  strokeWidth="0.45"
+                  strokeDasharray="1.1 2.1"
+                  opacity="0.45"
+                  transform="translate(50 50) scale(1.028) translate(-50 -50)"
+                />
+              </svg>
+
+              {/* Floating Bottom-Left Mini Card (Toggles Spotlight <-> Interactive 3D Crest) */}
+              {activeTalent && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setStageMode((prev) =>
+                      prev === 'spotlight' ? '3d' : 'spotlight'
+                    )
+                  }
+                  aria-label={
+                    showing3D
+                      ? `Switch to ${activeTalent.name} portrait`
+                      : 'Switch to interactive 3D Crest'
+                  }
+                  className="group absolute -left-1 sm:-left-4 bottom-8 sm:bottom-12 z-20 w-32 sm:w-40 rounded-xl border border-champagne/60 bg-card/95 backdrop-blur-md shadow-xl overflow-hidden text-left hover:border-primary transition-all hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <div
+                    className="px-2.5 py-1.5 text-center border-b border-border/70"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(to bottom, color-mix(in srgb, var(--champagne) 16%, transparent) 0px, color-mix(in srgb, var(--champagne) 16%, transparent) 2px, transparent 2px, transparent 5px)',
+                    }}
+                  >
+                    <p className="font-serif text-[10px] font-bold tracking-[0.2em] text-foreground uppercase">
+                      SERINA
+                    </p>
+                    <p className="text-[9px] font-medium text-muted-foreground truncate">
+                      {showing3D ? 'Talent Spotlight' : 'Interactive 3D Crest'}
+                    </p>
+                  </div>
+
+                  <div className="relative h-20 sm:h-24 w-full bg-background/80 flex items-center justify-center overflow-hidden">
+                    {showing3D ? (
+                      <Image
+                        src={activeTalent.mainImage}
+                        alt={activeTalent.name}
+                        fill
+                        sizes="160px"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="relative w-14 h-14 transition-transform duration-300 group-hover:scale-110">
+                        <Image
+                          src="/logo-icon.png"
+                          alt="Serina 3D Crest"
+                          fill
+                          sizes="56px"
+                          className="object-contain drop-shadow-[0_2px_10px_rgba(166,48,91,0.35)]"
+                        />
+                      </div>
+                    )}
+                    <span className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-background/90 border border-border px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-foreground">
+                      {showing3D ? (
+                        <>
+                          <Camera className="w-2.5 h-2.5 text-primary" /> Photo
+                        </>
+                      ) : (
+                        <>
+                          <Box className="w-2.5 h-2.5 text-primary" /> 3D
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {/* Floating Bottom-Right Circular PICK UP! Badge */}
+              {activeTalent && (
+                <div className="absolute -right-1 sm:-right-2 bottom-1 sm:bottom-3 z-20 w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-border bg-card/95 backdrop-blur-md shadow-2xl flex flex-col items-center justify-center px-4 py-3 text-center">
+                  <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-champagne mb-2">
+                    PICK UP!
+                  </span>
+
+                  {/* Swallowtail Ribbon Tag with crisp full SVG border */}
+                  <Link
+                    href={`/talents/${activeTalent.id}`}
+                    className="group relative w-full max-w-[154px] block py-1.5 px-3"
+                  >
+                    <svg
+                      viewBox="0 0 160 44"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 w-full h-full"
+                    >
+                      <polygon
+                        points="1,1 158,1 147,22 158,43 1,43"
+                        className="fill-primary/10 stroke-primary/50 group-hover:fill-primary/20 transition-colors"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <div className="relative z-10 pr-2">
+                      <p className="font-heading text-xs sm:text-sm font-bold text-foreground truncate">
+                        {activeTalent.name}
+                      </p>
+                      <p className="text-[9px] font-mono uppercase tracking-widest text-muted-foreground">
+                        {activeTalent.category}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <Link
+                    href={`/talents/${activeTalent.id}`}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-foreground hover:text-primary transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    <span>Profile</span>
+                  </Link>
+
+                  {/* Minimalist Roster Index Switcher Dots */}
+                  {visibleTalents.length > 1 && (
+                    <div
+                      className="mt-2.5 flex items-center gap-1.5"
+                      role="tablist"
+                      aria-label="Featured talent spotlight switcher"
+                    >
+                      {visibleTalents.map((talent, idx) => {
+                        const isSelected = idx === spotlightIndex;
+                        return (
+                          <button
+                            key={talent.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            aria-label={`Select ${talent.name}`}
+                            onClick={() => {
+                              setSpotlightIndex(idx);
+                              setStageMode('spotlight');
+                            }}
+                            className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                              isSelected
+                                ? 'w-5 bg-primary'
+                                : 'w-1.5 bg-border hover:bg-champagne'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
             </div>

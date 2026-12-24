@@ -6,7 +6,6 @@ import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Providers from "@/components/shared/Providers";
 import CastingTray from "@/components/shared/CastingTray";
-import FloatingActionBubble from "@/components/shared/FloatingActionBubble";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -54,7 +53,6 @@ export default function RootLayout({
         <Providers>
           <Navbar />
           <main className="flex-grow">{children}</main>
-          <FloatingActionBubble />
           <CastingTray />
           <Footer />
         </Providers>

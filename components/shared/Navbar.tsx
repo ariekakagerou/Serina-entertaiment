@@ -42,11 +42,11 @@ export default function Navbar() {
     <>
       <nav className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
+          <div className="flex h-20 items-center justify-between gap-4">
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-3 group shrink-0"
             >
               <div className="relative w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105">
                 <Image
@@ -68,26 +68,30 @@ export default function Navbar() {
               </div>
             </Link>
 
-            <div className="hidden md:flex items-center space-x-7">
-              {NAV_LINKS.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`relative py-1 text-xs uppercase tracking-[0.16em] font-medium transition-colors ${
-                      active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {link.label}
-                    {active && (
-                      <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-primary rounded-full" />
-                    )}
-                  </Link>
-                );
-              })}
+            <div className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7">
+              <div className="flex items-center gap-4 xl:gap-6 2xl:gap-7">
+                {NAV_LINKS.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`relative py-1 whitespace-nowrap font-sans text-xs xl:text-[13px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.12em] transition-colors ${
+                        active
+                          ? 'text-foreground'
+                          : 'text-foreground/90 hover:text-primary'
+                      }`}
+                    >
+                      {link.label}
+                      {active && (
+                        <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-primary rounded-full" />
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
 
-              <div className="flex items-center gap-3 pl-4 border-l border-border">
+              <div className="flex items-center gap-2.5 xl:gap-3 pl-4 xl:pl-5 border-l border-border shrink-0">
                 {mounted && shortlist.length > 0 && (
                   <button
                     type="button"
@@ -103,7 +107,7 @@ export default function Navbar() {
                 <Link href="/booking">
                   <Button
                     variant="outline"
-                    className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer text-xs uppercase tracking-widest px-5"
+                    className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer text-xs uppercase tracking-widest px-4 xl:px-5"
                   >
                     Book Talent
                   </Button>
@@ -111,7 +115,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               {mounted && shortlist.length > 0 && (
                 <button
                   type="button"
@@ -150,7 +154,7 @@ export default function Navbar() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsOpen(false);
           }}
-          className="fixed inset-0 top-20 z-[45] md:hidden bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 top-20 z-[45] lg:hidden bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
         >
           <div
             onClick={(e) => {
@@ -158,7 +162,7 @@ export default function Navbar() {
             }}
             className="min-h-full flex flex-col items-center justify-center px-6 py-10 space-y-6"
           >
-            <ul className="flex flex-col items-center space-y-6 w-full">
+            <ul className="flex flex-col items-center space-y-5 sm:space-y-6 w-full">
               {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
                 return (
