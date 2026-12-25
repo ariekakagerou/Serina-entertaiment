@@ -132,12 +132,12 @@ export default function CastingShowcaseClient({
       />
 
       {/* Overlapping Two-Column Showcase Layout */}
-      <section className="container relative z-20 mx-auto px-4 sm:px-6 max-w-6xl -mt-20 md:-mt-24 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <section className="container relative z-20 mx-auto px-4 sm:px-6 max-w-6xl -mt-14 sm:-mt-20 md:-mt-24 pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           {/* Left Column: Agency Guarantees & Direct Desk */}
           <div className="lg:col-span-5 space-y-6">
             {/* Card 1: The Serina Commitment */}
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-8 shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-5 sm:p-8 shadow-2xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-5 -left-6 flex gap-2 rotate-[34deg] opacity-55"
@@ -184,7 +184,7 @@ export default function CastingShowcaseClient({
             </div>
 
             {/* Card 2: Direct Booking Desk */}
-            <div className="rounded-2xl border border-border bg-card p-7 shadow-sm space-y-4">
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
               <h3 className="font-heading text-lg font-bold">
                 Direct Booking Desk
               </h3>
@@ -215,7 +215,7 @@ export default function CastingShowcaseClient({
 
           {/* Right Column: Promotional Casting & Roster Showcase */}
           <div id="casting-showcase" className="lg:col-span-7 scroll-mt-24">
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-9 shadow-2xl space-y-7">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-5 sm:p-9 shadow-2xl space-y-6 sm:space-y-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/10 blur-3xl"
@@ -275,7 +275,7 @@ export default function CastingShowcaseClient({
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
                   {talents.slice(0, 6).map((talent) => {
                     const isHighlighted = highlightedNames.includes(talent.name);
                     return (
@@ -333,13 +333,13 @@ export default function CastingShowcaseClient({
               </div>
 
               {/* Agency Casting Metrics Strip */}
-              <div className="relative z-10 grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-secondary/35 py-3.5 text-center">
+              <div className="relative z-10 grid grid-cols-3 divide-x divide-border rounded-xl border border-border bg-secondary/35 py-3 sm:py-3.5 text-center">
                 {CASTING_HIGHLIGHTS.map((item) => (
-                  <div key={item.label} className="px-2">
-                    <p className="font-heading text-xl sm:text-2xl font-bold text-primary">
+                  <div key={item.label} className="px-1.5 sm:px-2">
+                    <p className="font-heading text-lg sm:text-2xl font-bold text-primary">
                       {item.value}
                     </p>
-                    <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-tight mt-0.5">
+                    <p className="text-[9px] sm:text-[11px] text-muted-foreground leading-tight mt-0.5">
                       {item.label}
                     </p>
                   </div>

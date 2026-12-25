@@ -6,7 +6,7 @@ export default async function NewsPage() {
   const articles = await api.news.getAll();
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 max-w-5xl">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 md:py-24 max-w-5xl">
       {/* Header matching minimalist agency layout */}
       <div className="border-b border-foreground pb-3">
         <h1 className="font-sans text-3xl sm:text-4xl font-bold uppercase tracking-[0.18em] text-foreground">

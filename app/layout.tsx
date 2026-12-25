@@ -48,11 +48,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${playfair.variable} ${shipporiMincho.variable} antialiased min-h-screen flex flex-col selection:bg-primary selection:text-primary-foreground`}
+        className={`${inter.variable} ${playfair.variable} ${shipporiMincho.variable} antialiased min-h-screen flex flex-col overflow-x-clip selection:bg-primary selection:text-primary-foreground`}
       >
         <Providers>
           <Navbar />
-          <main className="flex-grow">{children}</main>
+          <main className="flex-grow overflow-x-clip">{children}</main>
           <CastingTray />
           <Footer />
         </Providers>

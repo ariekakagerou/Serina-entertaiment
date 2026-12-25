@@ -16,9 +16,9 @@ export default function Footer() {
     <footer className="bg-background border-t border-border relative overflow-hidden">
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-0">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-border/60">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 lg:gap-16 pb-12 sm:pb-14 border-b border-border/60">
           {/* Brand Column */}
-          <div className="md:col-span-4 space-y-6">
+          <div className="col-span-2 md:col-span-4 space-y-5 sm:space-y-6">
             <div>
               <Link href="/" className="inline-flex items-center gap-3.5 group">
                 <div className="relative w-12 h-12 transition-transform duration-300 group-hover:scale-105">
@@ -111,11 +111,11 @@ export default function Footer() {
           </div>
 
           {/* Navigation Column */}
-          <div className="md:col-span-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-5">
+          <div className="col-span-1 md:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-4 sm:mb-5">
               Explore
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -133,11 +133,11 @@ export default function Footer() {
           </div>
 
           {/* Services Column */}
-          <div className="md:col-span-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-5">
+          <div className="col-span-1 md:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-4 sm:mb-5">
               Services
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {SERVICES_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -155,11 +155,11 @@ export default function Footer() {
           </div>
 
           {/* Company Column */}
-          <div className="md:col-span-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-5">
+          <div className="col-span-1 md:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-4 sm:mb-5">
               Company
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -177,11 +177,11 @@ export default function Footer() {
           </div>
 
           {/* Booking CTA Column */}
-          <div className="md:col-span-2">
-            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-5">
+          <div className="col-span-1 md:col-span-2">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-champagne mb-4 sm:mb-5">
               Quick Access
             </h4>
-            <div className="space-y-3">
+            <div className="space-y-2.5 sm:space-y-3">
               <Link
                 href="/booking"
                 className="block w-full text-center text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
@@ -205,7 +205,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-6 pb-20 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
           <p className="text-xs text-muted-foreground font-light">
             © {new Date().getFullYear()}{' '}
             <span className="font-semibold text-foreground">{BRAND_NAME}</span>. All rights reserved.

@@ -54,9 +54,9 @@ export default function TalentProfileClient({ talent }: TalentProfileClientProps
   }, [lightboxIndex, gallery.length]);
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-6xl">
+    <div className="container mx-auto px-4 py-8 sm:py-12 max-w-6xl">
       {/* Breadcrumb */}
-      <div className="no-print mb-8 flex items-center justify-between gap-4">
+      <div className="no-print mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/talents"
           className="text-xs uppercase tracking-widest font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
@@ -279,7 +279,7 @@ export default function TalentProfileClient({ talent }: TalentProfileClientProps
             type="button"
             onClick={() => setLightboxIndex(null)}
             aria-label="Close lightbox"
-            className="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+            className="absolute top-3 right-3 sm:top-6 sm:right-6 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -293,7 +293,7 @@ export default function TalentProfileClient({ talent }: TalentProfileClientProps
                   setLightboxIndex((lightboxIndex - 1 + gallery.length) % gallery.length);
                 }}
                 aria-label="Previous tearsheet"
-                className="absolute left-4 sm:left-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                className="absolute left-2 sm:left-8 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -304,7 +304,7 @@ export default function TalentProfileClient({ talent }: TalentProfileClientProps
                   setLightboxIndex((lightboxIndex + 1) % gallery.length);
                 }}
                 aria-label="Next tearsheet"
-                className="absolute right-4 sm:right-8 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                className="absolute right-2 sm:right-8 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

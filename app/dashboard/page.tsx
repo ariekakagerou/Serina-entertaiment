@@ -10,18 +10,18 @@ export default async function DashboardPage() {
   const [talents, works] = await Promise.all([api.talents.getAll(), api.works.getAll()]);
 
   return (
-    <div className="container mx-auto px-4 py-14 max-w-7xl space-y-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-8">
+    <div className="container mx-auto px-4 py-10 sm:py-14 max-w-7xl space-y-8 sm:space-y-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6 sm:pb-8">
         <div>
           <span className="text-xs font-mono uppercase tracking-[0.25em] text-champagne block mb-2">
             Serina Executive Console · Preview
           </span>
-          <h1 className="font-heading text-4xl font-bold">Roster &amp; Dispatch Overview</h1>
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold">Roster &amp; Dispatch Overview</h1>
           <p className="text-sm text-muted-foreground mt-2">
             Real-time representation status, physical comp card verification, and active campaigns.
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/booking">
             <Button className="rounded-full bg-primary text-primary-foreground text-xs uppercase tracking-widest cursor-pointer">
               New Booking Dispatch
@@ -36,16 +36,16 @@ export default async function DashboardPage() {
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {AGENCY_STATS.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-border bg-card p-6 space-y-1"
+            className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-1"
           >
-            <p className="text-[10px] font-mono uppercase tracking-widest text-champagne">
+            <p className="text-[10px] font-mono uppercase tracking-widest text-champagne truncate">
               {stat.detail}
             </p>
-            <p className="font-heading text-3xl font-bold">{stat.value}</p>
+            <p className="font-heading text-2xl sm:text-3xl font-bold">{stat.value}</p>
             <p className="text-xs text-muted-foreground">{stat.label}</p>
           </div>
         ))}

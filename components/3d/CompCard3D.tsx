@@ -61,7 +61,7 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
             }deg)`,
             transition: 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="preserve-3d relative aspect-[3/4] w-full cursor-pointer select-none"
+          className="preserve-3d relative min-h-[430px] sm:min-h-0 aspect-[3/4] w-full cursor-pointer select-none"
         >
           {/* FRONT FACE: Editorial Portrait */}
           <div className="backface-hidden absolute inset-0 rounded-2xl overflow-hidden border border-border/80 bg-card shadow-2xl">
@@ -86,26 +86,26 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/30" />
 
             {/* Top Seal */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-              <span className="bg-black/60 backdrop-blur-md px-3.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] text-white border border-white/15">
+            <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
+              <span className="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white border border-white/15">
                 {talent.category}
               </span>
-              <span className="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest text-champagne border border-white/15">
+              <span className="bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider sm:tracking-widest text-champagne border border-white/15">
                 Click to Flip 3D
               </span>
             </div>
 
             {/* Bottom Nameplate */}
-            <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-champagne mb-1">
+            <div className="absolute bottom-0 inset-x-0 p-5 sm:p-8 flex items-end justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
+                <p className="text-[10px] font-mono uppercase tracking-[0.22em] sm:tracking-[0.28em] text-champagne mb-1">
                   Serina Entertainment · Tokyo
                 </p>
-                <h2 className="text-3xl font-heading font-bold text-white leading-none">
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-white leading-none truncate">
                   {talent.name}
                 </h2>
                 {talent.jpName && (
-                  <p className="font-jp text-sm text-white/80 mt-1.5 tracking-widest">
+                  <p className="font-jp text-xs sm:text-sm text-white/80 mt-1.5 tracking-widest">
                     {talent.jpName}
                   </p>
                 )}
@@ -120,16 +120,16 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
           </div>
 
           {/* BACK FACE: Official Physical Comp Card / Sedcard */}
-          <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl overflow-hidden border border-champagne/40 bg-card text-card-foreground shadow-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl overflow-hidden border border-champagne/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-6 flex flex-col justify-between">
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-border pb-3">
-              <div>
-                <p className="text-[9px] font-mono uppercase tracking-[0.28em] text-champagne">
+            <div className="flex items-start justify-between border-b border-border pb-2.5 sm:pb-3 gap-2">
+              <div className="min-w-0">
+                <p className="text-[9px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.28em] text-champagne">
                   Official Comp Card · Sedcard
                 </p>
-                <h3 className="font-heading text-xl font-bold mt-0.5">{talent.name}</h3>
+                <h3 className="font-heading text-lg sm:text-xl font-bold mt-0.5 truncate">{talent.name}</h3>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <p className="font-serif text-xs font-bold tracking-[0.2em]">SERINA</p>
                 <p className="text-[9px] font-mono text-muted-foreground">
                   CARD-00{talent.id}
@@ -138,7 +138,7 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
             </div>
 
             {/* 2x2 Tearsheet Mosaic */}
-            <div className="grid grid-cols-2 gap-2.5 my-3 flex-1">
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 my-2.5 sm:my-3 flex-1">
               {backGallery.map((img, i) => (
                 <div
                   key={i}
@@ -156,8 +156,8 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
             </div>
 
             {/* Verified Specs Strip */}
-            <div className="border-t border-border pt-3 space-y-2.5">
-              <div className="grid grid-cols-5 gap-2 text-center">
+            <div className="border-t border-border pt-2.5 sm:pt-3 space-y-2 sm:space-y-2.5">
+              <div className="grid grid-cols-5 gap-1 sm:gap-2 text-center">
                 {[
                   { label: 'HT', val: talent.stats.height },
                   { label: 'B', val: talent.stats.bust },
@@ -165,18 +165,18 @@ export default function CompCard3D({ talent }: CompCard3DProps) {
                   { label: 'H', val: talent.stats.hips },
                   { label: 'SHOE', val: talent.stats.shoes },
                 ].map((spec) => (
-                  <div key={spec.label} className="rounded-lg bg-secondary/70 py-1.5 px-1">
-                    <p className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                  <div key={spec.label} className="rounded-lg bg-secondary/70 py-1 sm:py-1.5 px-0.5 sm:px-1 min-w-0">
+                    <p className="text-[8px] sm:text-[9px] uppercase tracking-wider text-muted-foreground">
                       {spec.label}
                     </p>
-                    <p className="text-xs font-mono font-bold">{spec.val}</p>
+                    <p className="text-[10px] sm:text-xs font-mono font-bold truncate">{spec.val}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between text-[10px] text-muted-foreground font-mono">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-[9px] sm:text-[10px] text-muted-foreground font-mono">
                 <span className="inline-flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-primary" /> Ginza HQ Verified
+                  <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" /> Ginza HQ Verified
                 </span>
                 <span>booking@serina-ent.jp</span>
               </div>

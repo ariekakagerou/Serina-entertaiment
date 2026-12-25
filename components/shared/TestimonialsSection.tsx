@@ -52,13 +52,13 @@ export default function TestimonialsSection({
 
   return (
     <section className="container mx-auto px-4">
-      <div className="border-y border-border py-14 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="border-y border-border py-10 sm:py-14 md:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           <div className="lg:col-span-4 space-y-4">
             <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-champagne block">
               Industry Perspectives · 評価
             </span>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold leading-tight">
               Trusted by Creative Directors
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -69,7 +69,7 @@ export default function TestimonialsSection({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous testimonial"
-                className="w-9 h-9 border border-border hover:border-foreground flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 sm:w-9 sm:h-9 border border-border hover:border-foreground flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -77,7 +77,7 @@ export default function TestimonialsSection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next testimonial"
-                className="w-9 h-9 border border-border hover:border-foreground flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 sm:w-9 sm:h-9 border border-border hover:border-foreground flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -87,8 +87,8 @@ export default function TestimonialsSection({
             </div>
           </div>
 
-          <div className="lg:col-span-8 lg:pl-10 lg:border-l border-border space-y-6">
-            <blockquote className="text-xl md:text-2xl font-heading leading-relaxed text-foreground">
+          <div className="lg:col-span-8 lg:pl-10 lg:border-l border-border space-y-5 sm:space-y-6">
+            <blockquote className="text-lg sm:text-xl md:text-2xl font-heading leading-relaxed text-foreground">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
             <div className="pt-4 border-t border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">

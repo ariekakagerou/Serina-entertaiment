@@ -49,7 +49,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col w-full overflow-x-hidden bg-background text-foreground">
       {/* 1. Hero Section */}
-      <section className="relative h-[78vh] flex items-center justify-center overflow-hidden border-b border-border">
+      <section className="relative min-h-[64vh] sm:min-h-[75vh] py-20 flex items-center justify-center overflow-hidden border-b border-border">
         <div className="absolute inset-0 z-0">
           <Image
             src={heroImage}
@@ -62,30 +62,30 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-black/40" />
         </div>
         <div className="container relative z-10 mx-auto px-4 text-center">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne block mb-4">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] sm:tracking-[0.3em] text-champagne block mb-4">
             About Serina Entertainment · 企業理念
           </span>
-          <h1 className="font-heading text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight animate-fade-in">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-5 sm:mb-6 tracking-tight animate-fade-in">
             Elegance in Motion. <br />
             <span className="text-champagne italic font-normal">
               Excellence in Representation.
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto font-light tracking-wide">
+          <p className="text-base sm:text-lg md:text-xl text-white/85 max-w-2xl mx-auto font-light tracking-wide">
             Redefining the standard of female talent management with Japanese-inspired precision in Ginza, Tokyo.
           </p>
         </div>
       </section>
 
       {/* 2. Company Introduction (Upgraded Editorial Composition) */}
-      <section className="py-24 bg-background">
+      <section className="py-14 sm:py-20 lg:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
-            <div className="lg:col-span-6 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <span className="text-xs font-semibold uppercase tracking-[0.25em] text-champagne block">
                 The Serina Identity
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
                 Where Artistry Meets Disciplined Industry.
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed font-light">
@@ -106,12 +106,12 @@ export default function AboutPage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/25 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/15 bg-black/60 backdrop-blur-md p-6 flex items-center justify-between gap-4">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 rounded-xl sm:rounded-2xl border border-white/15 bg-black/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-between gap-4">
                   <div>
                     <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-champagne">
                       Ginza Salon · Tokyo
                     </p>
-                    <p className="font-heading text-xl md:text-2xl italic text-white mt-1">
+                    <p className="font-heading text-lg sm:text-xl md:text-2xl italic text-white mt-1">
                       &ldquo;Artistry meets Industry.&rdquo;
                     </p>
                   </div>
@@ -126,31 +126,31 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Interactive 3D Global Network (Tokyo · Paris · Milan) */}
-      <section className="py-16 bg-card/30 border-y border-border">
+      <section className="py-12 sm:py-16 bg-card/30 border-y border-border">
         <div className="container mx-auto px-4">
           <GlobalNetworkGlobe3D />
         </div>
       </section>
 
       {/* 4. Mission & Vision */}
-      <section className="py-24 bg-background">
+      <section className="py-14 sm:py-20 lg:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div className="bg-card p-10 rounded-xl border border-border shadow-sm">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary">
-                <Target className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+            <div className="bg-card p-6 sm:p-10 rounded-xl border border-border shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 bg-primary/10 rounded-full flex items-center justify-center mb-5 sm:mb-6 text-primary">
+                <Target className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <h3 className="font-heading text-3xl font-bold mb-4">Our Mission</h3>
-              <p className="text-muted-foreground leading-relaxed font-light">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Our Mission</h3>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light">
                 To empower exceptional female talent through world-class management, bridging the gap between artistic vision and commercial excellence across borders.
               </p>
             </div>
-            <div className="bg-card p-10 rounded-xl border border-border shadow-sm">
-              <div className="w-12 h-12 bg-champagne/15 rounded-full flex items-center justify-center mb-6 text-champagne">
-                <Globe className="w-6 h-6" />
+            <div className="bg-card p-6 sm:p-10 rounded-xl border border-border shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 bg-champagne/15 rounded-full flex items-center justify-center mb-5 sm:mb-6 text-champagne">
+                <Globe className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <h3 className="font-heading text-3xl font-bold mb-4">Our Vision</h3>
-              <p className="text-muted-foreground leading-relaxed font-light">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Our Vision</h3>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light">
                 To cultivate a global ecosystem where premier talent and prestigious luxury houses converge—setting the international gold standard for female entertainment representation.
               </p>
             </div>
@@ -159,16 +159,16 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Core Values */}
-      <section className="py-24 border-t border-border">
+      <section className="py-14 sm:py-20 lg:py-24 border-t border-border">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-champagne block mb-2">
               Guiding Ethos
             </span>
-            <h2 className="font-heading text-4xl font-bold mb-4">Our Core Values</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-4">Our Core Values</h2>
             <div className="w-20 h-0.5 bg-champagne mx-auto" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             {[
               {
                 title: 'Excellence',
@@ -203,12 +203,12 @@ export default function AboutPage() {
             ].map((value, idx) => (
               <div
                 key={idx}
-                className="group p-8 rounded-2xl border border-border hover:border-champagne/60 transition-all hover:shadow-lg bg-card"
+                className="group p-6 sm:p-8 rounded-2xl border border-border hover:border-champagne/60 transition-all hover:shadow-lg bg-card"
               >
-                <div className="text-primary mb-4 group-hover:scale-110 transition-transform">
+                <div className="text-primary mb-3 sm:mb-4 group-hover:scale-110 transition-transform">
                   {value.icon}
                 </div>
-                <h4 className="text-xl font-bold mb-2">{value.title}</h4>
+                <h4 className="text-lg sm:text-xl font-bold mb-2">{value.title}</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   {value.desc}
                 </p>
@@ -219,10 +219,10 @@ export default function AboutPage() {
       </section>
 
       {/* 6. Why Choose Serina */}
-      <section className="py-24 bg-primary text-primary-foreground">
+      <section className="py-14 sm:py-20 lg:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="order-2 lg:order-1 grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div className="order-2 lg:order-1 grid grid-cols-1 gap-3.5 sm:gap-4">
               {[
                 { title: 'Curated Female Talent', text: 'A selective roster of elite runway models and dramatic actresses.' },
                 { title: 'Corporate-Grade Management', text: 'Dedicated career guidance, chaperones, and strict SLA response.' },
@@ -231,14 +231,14 @@ export default function AboutPage() {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex gap-4 items-start p-5 bg-white/8 rounded-2xl border border-white/15"
+                  className="flex gap-4 items-start p-4 sm:p-5 bg-white/8 rounded-2xl border border-white/15"
                 >
                   <div className="bg-white/20 p-2 rounded-full mt-0.5 shrink-0">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-base">{item.title}</h5>
-                    <p className="text-white/80 text-sm">{item.text}</p>
+                    <h5 className="font-bold text-sm sm:text-base">{item.title}</h5>
+                    <p className="text-white/80 text-xs sm:text-sm">{item.text}</p>
                   </div>
                 </div>
               ))}
@@ -247,10 +247,10 @@ export default function AboutPage() {
               <span className="text-[11px] uppercase tracking-[0.25em] text-platinum/80 block mb-3">
                 Agency Advantage
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6">
                 Why Industry Leaders <br />Choose Serina
               </h2>
-              <p className="text-lg text-white/85 leading-relaxed mb-8 font-light">
+              <p className="text-base sm:text-lg text-white/85 leading-relaxed mb-6 sm:mb-8 font-light">
                 We understand the pace and rigor of international production. Our agency serves as a frictionless bridge between creative directors and talent.
               </p>
               <Link href="/booking">
@@ -267,19 +267,19 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Leadership Section */}
-      <section className="py-24">
+      <section className="py-14 sm:py-20 lg:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-champagne block mb-2">
               Board &amp; Direction
             </span>
-            <h2 className="font-heading text-4xl font-bold mb-4">Executive Leadership</h2>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-4">Executive Leadership</h2>
             <div className="w-20 h-0.5 bg-champagne mx-auto" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
             {leadership.map((person, idx) => (
               <div key={idx} className="text-center group">
-                <div className="aspect-[4/5] bg-card border border-border rounded-xl mb-6 overflow-hidden relative shadow-lg">
+                <div className="aspect-[4/5] bg-card border border-border rounded-xl mb-5 sm:mb-6 overflow-hidden relative shadow-lg">
                   {person.image ? (
                     <Image
                       src={person.image}
@@ -304,11 +304,11 @@ export default function AboutPage() {
                     </div>
                   )}
                 </div>
-                <h4 className="text-2xl font-heading font-bold mb-1">{person.name}</h4>
-                <p className="text-champagne text-xs font-semibold mb-3 uppercase tracking-[0.2em]">
+                <h4 className="text-xl sm:text-2xl font-heading font-bold mb-1">{person.name}</h4>
+                <p className="text-champagne text-xs font-semibold mb-2 sm:mb-3 uppercase tracking-[0.2em]">
                   {person.role}
                 </p>
-                <p className="text-muted-foreground text-sm px-4 leading-relaxed">
+                <p className="text-muted-foreground text-sm px-2 sm:px-4 leading-relaxed">
                   {person.bio}
                 </p>
               </div>
@@ -318,18 +318,18 @@ export default function AboutPage() {
       </section>
 
       {/* 8. Unified Agency Stats */}
-      <section className="py-20 bg-card/50 border-y border-border">
+      <section className="py-12 sm:py-20 bg-card/50 border-y border-border">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-8">
             {AGENCY_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="text-center p-8 bg-background rounded-2xl shadow-sm border border-border"
+                className="text-center p-5 sm:p-8 bg-background rounded-2xl shadow-sm border border-border"
               >
-                <div className="font-heading text-4xl font-bold text-primary mb-2">
+                <div className="font-heading text-3xl sm:text-4xl font-bold text-primary mb-1.5 sm:mb-2">
                   {stat.value}
                 </div>
-                <div className="text-muted-foreground text-xs uppercase tracking-[0.18em]">
+                <div className="text-muted-foreground text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em]">
                   {stat.label}
                 </div>
               </div>
@@ -339,25 +339,25 @@ export default function AboutPage() {
       </section>
 
       {/* 9. Closing CTA */}
-      <section className="py-28 bg-background relative overflow-hidden">
+      <section className="py-16 sm:py-24 lg:py-28 bg-background relative overflow-hidden">
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="font-heading text-5xl md:text-6xl font-bold mb-6">
+          <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold mb-5 sm:mb-6">
             Partner with the Elite.
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 font-light">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 font-light">
             Whether commissioning bespoke commercial talent or seeking dedicated career representation, we are here to elevate your vision.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/booking">
-              <Button size="lg" className="h-12 px-10 rounded-full text-sm uppercase tracking-widest cursor-pointer">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Link href="/booking" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto h-12 px-10 rounded-full text-sm uppercase tracking-widest cursor-pointer">
                 Book Talent
               </Button>
             </Link>
-            <Link href="/join">
+            <Link href="/join" className="w-full sm:w-auto">
               <Button
                 size="lg"
                 variant="outline"
-                className="h-12 px-10 rounded-full text-sm uppercase tracking-widest cursor-pointer"
+                className="w-full sm:w-auto h-12 px-10 rounded-full text-sm uppercase tracking-widest cursor-pointer"
               >
                 Join Our Roster
               </Button>

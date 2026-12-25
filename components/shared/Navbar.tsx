@@ -42,13 +42,13 @@ export default function Navbar() {
     <>
       <nav className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between gap-4">
+          <div className="flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 group shrink-0"
+              className="flex items-center gap-2.5 sm:gap-3 group shrink-0 min-w-0"
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105 shrink-0">
                 <Image
                   src="/logo-icon.png"
                   alt={BRAND_NAME}
@@ -58,11 +58,11 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.18em] leading-none text-foreground group-hover:text-primary transition-colors">
+              <div className="flex flex-col min-w-0">
+                <span className="font-serif text-base sm:text-xl font-bold tracking-[0.16em] sm:tracking-[0.18em] leading-none text-foreground group-hover:text-primary transition-colors">
                   SERINA
                 </span>
-                <span className="text-[9px] tracking-[0.32em] font-medium text-champagne uppercase leading-tight mt-1">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.22em] sm:tracking-[0.32em] font-medium text-champagne uppercase leading-tight mt-0.5 sm:mt-1 truncate">
                   ENTERTAINMENT · 東京
                 </span>
               </div>
@@ -154,13 +154,13 @@ export default function Navbar() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsOpen(false);
           }}
-          className="fixed inset-0 top-20 z-[45] lg:hidden bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 top-16 sm:top-20 z-[45] lg:hidden bg-black/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
         >
           <div
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsOpen(false);
             }}
-            className="min-h-full flex flex-col items-center justify-center px-6 py-10 space-y-6"
+            className="min-h-full flex flex-col items-center justify-center px-6 pt-8 pb-24 space-y-6"
           >
             <ul className="flex flex-col items-center space-y-5 sm:space-y-6 w-full">
               {NAV_LINKS.map((link) => {

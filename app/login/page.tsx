@@ -21,9 +21,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 relative overflow-hidden">
+    <div className="min-h-[75vh] sm:min-h-[80vh] flex items-center justify-center px-4 py-10 sm:py-16 relative overflow-hidden">
       <div className="absolute inset-0 editorial-grid-bg opacity-35 pointer-events-none" />
-      <div className="w-full max-w-md relative z-10 rounded-xl border border-border bg-card p-8 sm:p-10 shadow-2xl space-y-8">
+      <div className="w-full max-w-md relative z-10 rounded-xl border border-border bg-card p-6 sm:p-10 shadow-2xl space-y-6 sm:space-y-8">
         <div className="text-center space-y-3">
           <div className="relative w-12 h-12 mx-auto">
             <Image

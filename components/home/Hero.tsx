@@ -96,10 +96,10 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
       </div>
 
       {/* Main Hero Grid */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-12 sm:py-14 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 items-center">
           {/* Left Column: Airy Editorial Brand & CTAs */}
-          <div className="lg:col-span-6 space-y-6 animate-fade-in lg:pr-6">
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6 animate-fade-in lg:pr-6">
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-champagne" />
               <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-muted-foreground">
@@ -107,26 +107,26 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
               </span>
             </div>
 
-            <div className="space-y-3.5">
-              <h1 className="text-5xl sm:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
+            <div className="space-y-3">
+              <h1 className="text-[36px] sm:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.08] sm:leading-[1.05] tracking-tight">
                 Defining{' '}
                 <span className="text-primary italic font-normal">Elegance</span>{' '}
                 in Motion.
               </h1>
-              <p className="font-jp text-sm tracking-[0.24em] text-champagne">
+              <p className="font-jp text-xs sm:text-sm tracking-[0.22em] sm:tracking-[0.24em] text-champagne">
                 洗練された才能を、世界の舞台へ。
               </p>
             </div>
 
-            <p className="text-muted-foreground text-base sm:text-lg max-w-lg leading-relaxed font-light">
+            <p className="text-muted-foreground text-sm sm:text-lg max-w-lg leading-relaxed font-light">
               Serina Entertainment is a boutique agency in Ginza, Tokyo dedicated to representing elite female models and dramatic actresses with Japanese discipline and international reach.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/talents">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+              <Link href="/talents" className="col-span-2 sm:col-span-1">
                 <Button
                   size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-12 rounded-none text-xs uppercase tracking-[0.2em] font-semibold cursor-pointer"
+                  className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 px-6 sm:px-8 h-11 sm:h-12 rounded-none text-xs uppercase tracking-[0.18em] sm:tracking-[0.2em] font-semibold cursor-pointer"
                 >
                   Explore Roster <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -135,7 +135,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-foreground/30 hover:border-primary px-8 h-12 rounded-none text-xs uppercase tracking-[0.2em] font-semibold cursor-pointer"
+                  className="w-full sm:w-auto border-foreground/30 hover:border-primary px-4 sm:px-8 h-11 sm:h-12 rounded-none text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold cursor-pointer"
                 >
                   Book Talent
                 </Button>
@@ -144,7 +144,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                 <Button
                   size="lg"
                   variant="ghost"
-                  className="text-muted-foreground hover:text-foreground px-5 h-12 rounded-none text-xs uppercase tracking-[0.2em] cursor-pointer"
+                  className="w-full sm:w-auto border border-border sm:border-transparent text-muted-foreground hover:text-foreground px-4 sm:px-5 h-11 sm:h-12 rounded-none text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] cursor-pointer"
                 >
                   Audition
                 </Button>
@@ -153,7 +153,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
           </div>
 
           {/* Right Column: Organic Blob Portrait + Floating Mini Card + Circular PICK UP! Badge */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
+          <div className="lg:col-span-6 relative flex items-center justify-center pt-2 pb-4 sm:py-0">
             {/* Hidden SVG ClipPath definition */}
             <svg width="0" height="0" className="absolute" aria-hidden="true">
               <defs>
@@ -163,7 +163,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
               </defs>
             </svg>
 
-            <div className="relative w-full max-w-[440px] sm:max-w-[490px] aspect-square mx-auto">
+            <div className="relative w-full max-w-[330px] sm:max-w-[490px] aspect-square mx-auto">
               {/* Soft glow halo behind the blob */}
               <div
                 aria-hidden="true"
@@ -173,11 +173,11 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
               {/* Upper-Right Striped Circle + Champagne Dot Accent */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-1 sm:right-1 top-12 sm:top-14 z-20"
+                className="pointer-events-none absolute right-0 sm:right-1 top-6 sm:top-14 z-20"
               >
-                <span className="absolute -right-2 -top-2 w-7 h-7 rounded-full bg-champagne/55" />
+                <span className="absolute -right-1.5 -top-1.5 sm:-right-2 sm:-top-2 w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-champagne/55" />
                 <div
-                  className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full"
+                  className="relative w-11 h-11 sm:w-16 sm:h-16 rounded-full"
                   style={{
                     backgroundImage:
                       'repeating-linear-gradient(to bottom, var(--primary) 0px, var(--primary) 3px, transparent 3px, transparent 7px)',
@@ -248,24 +248,24 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                       ? `Switch to ${activeTalent.name} portrait`
                       : 'Switch to interactive 3D Crest'
                   }
-                  className="group absolute -left-1 sm:-left-4 bottom-8 sm:bottom-12 z-20 w-32 sm:w-40 rounded-xl border border-champagne/60 bg-card/95 backdrop-blur-md shadow-xl overflow-hidden text-left hover:border-primary transition-all hover:-translate-y-0.5 cursor-pointer"
+                  className="group absolute left-0 sm:-left-4 bottom-8 sm:bottom-12 z-20 w-28 sm:w-40 rounded-xl border border-champagne/60 bg-card/95 backdrop-blur-md shadow-xl overflow-hidden text-left hover:border-primary transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
                   <div
-                    className="px-2.5 py-1.5 text-center border-b border-border/70"
+                    className="px-2 sm:px-2.5 py-1 sm:py-1.5 text-center border-b border-border/70"
                     style={{
                       backgroundImage:
                         'repeating-linear-gradient(to bottom, color-mix(in srgb, var(--champagne) 16%, transparent) 0px, color-mix(in srgb, var(--champagne) 16%, transparent) 2px, transparent 2px, transparent 5px)',
                     }}
                   >
-                    <p className="font-serif text-[10px] font-bold tracking-[0.2em] text-foreground uppercase">
+                    <p className="font-serif text-[9px] sm:text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.2em] text-foreground uppercase">
                       SERINA
                     </p>
-                    <p className="text-[9px] font-medium text-muted-foreground truncate">
-                      {showing3D ? 'Talent Spotlight' : 'Interactive 3D Crest'}
+                    <p className="text-[8px] sm:text-[9px] font-medium text-muted-foreground truncate">
+                      {showing3D ? 'Spotlight' : '3D Crest'}
                     </p>
                   </div>
 
-                  <div className="relative h-20 sm:h-24 w-full bg-background/80 flex items-center justify-center overflow-hidden">
+                  <div className="relative h-16 sm:h-24 w-full bg-background/80 flex items-center justify-center overflow-hidden">
                     {showing3D ? (
                       <Image
                         src={activeTalent.mainImage}
@@ -275,7 +275,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                         className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="relative w-14 h-14 transition-transform duration-300 group-hover:scale-110">
+                      <div className="relative w-11 h-11 sm:w-14 sm:h-14 transition-transform duration-300 group-hover:scale-110">
                         <Image
                           src="/logo-icon.png"
                           alt="Serina 3D Crest"
@@ -285,7 +285,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                         />
                       </div>
                     )}
-                    <span className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-background/90 border border-border px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider text-foreground">
+                    <span className="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 inline-flex items-center gap-1 rounded-full bg-background/90 border border-border px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] font-mono uppercase tracking-wider text-foreground">
                       {showing3D ? (
                         <>
                           <Camera className="w-2.5 h-2.5 text-primary" /> Photo
@@ -302,15 +302,15 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
 
               {/* Floating Bottom-Right Circular PICK UP! Badge */}
               {activeTalent && (
-                <div className="absolute -right-1 sm:-right-2 bottom-1 sm:bottom-3 z-20 w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-border bg-card/95 backdrop-blur-md shadow-2xl flex flex-col items-center justify-center px-4 py-3 text-center">
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-champagne mb-2">
+                <div className="absolute right-0 sm:-right-2 -bottom-2 sm:bottom-3 z-20 w-36 h-36 sm:w-48 sm:h-48 rounded-full border border-border bg-card/95 backdrop-blur-md shadow-2xl flex flex-col items-center justify-center px-3 py-2 sm:px-4 sm:py-3 text-center">
+                  <span className="text-[9px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-champagne mb-1 sm:mb-2">
                     PICK UP!
                   </span>
 
                   {/* Swallowtail Ribbon Tag with crisp full SVG border */}
                   <Link
                     href={`/talents/${activeTalent.id}`}
-                    className="group relative w-full max-w-[154px] block py-1.5 px-3"
+                    className="group relative w-full max-w-[126px] sm:max-w-[154px] block py-1 sm:py-1.5 px-2.5 sm:px-3"
                   >
                     <svg
                       viewBox="0 0 160 44"
@@ -326,10 +326,10 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                       />
                     </svg>
                     <div className="relative z-10 pr-2">
-                      <p className="font-heading text-xs sm:text-sm font-bold text-foreground truncate">
+                      <p className="font-heading text-[11px] sm:text-sm font-bold text-foreground truncate">
                         {activeTalent.name}
                       </p>
-                      <p className="text-[9px] font-mono uppercase tracking-widest text-muted-foreground">
+                      <p className="text-[8px] sm:text-[9px] font-mono uppercase tracking-widest text-muted-foreground">
                         {activeTalent.category}
                       </p>
                     </div>
@@ -337,7 +337,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
 
                   <Link
                     href={`/talents/${activeTalent.id}`}
-                    className="mt-2.5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-foreground hover:text-primary transition-colors"
+                    className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-foreground hover:text-primary transition-colors"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                     <span>Profile</span>
@@ -346,7 +346,7 @@ export default function Hero({ featuredTalents = [] }: HeroProps) {
                   {/* Minimalist Roster Index Switcher Dots */}
                   {visibleTalents.length > 1 && (
                     <div
-                      className="mt-2.5 flex items-center gap-1.5"
+                      className="mt-1.5 sm:mt-2.5 flex items-center gap-1.5"
                       role="tablist"
                       aria-label="Featured talent spotlight switcher"
                     >

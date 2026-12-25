@@ -130,30 +130,32 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 max-w-6xl">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 md:py-20 max-w-6xl">
       {/* Header matching minimalist agency layout */}
-      <header className="border-b border-foreground pb-4 mb-10 animate-fade-in">
+      <header className="border-b border-foreground pb-4 mb-8 sm:mb-10 animate-fade-in">
         <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-[11px] mb-2 block">
           Agency Recruitment · 東京本社採用
         </span>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
             Careers
           </h1>
-          <span className="font-jp text-lg sm:text-xl tracking-[0.25em] text-muted-foreground">
+          <span className="font-jp text-base sm:text-xl tracking-[0.25em] text-muted-foreground">
             採用情報
           </span>
         </div>
       </header>
 
       {/* Main Two-Column Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Column: 3 Stacked Production & Studio Photos */}
-        <div className="lg:col-span-5 space-y-3">
-          {CAREERS_GALLERY.map((photo) => (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
+        {/* Left Column: 1+2 Collage on Mobile, 3 Stacked Production Photos on Desktop */}
+        <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 lg:block lg:space-y-3">
+          {CAREERS_GALLERY.map((photo, index) => (
             <div
               key={photo.src}
-              className="group relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border bg-secondary shadow-sm"
+              className={`group relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border bg-secondary shadow-sm ${
+                index === 0 ? 'col-span-2 lg:col-span-1' : ''
+              }`}
             >
               <Image
                 src={photo.src}
@@ -244,7 +246,7 @@ export default function CareersPage() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2.5 rounded-full border border-primary/70 bg-transparent px-7 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full border border-primary/70 bg-transparent px-6 sm:px-7 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer shadow-sm"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Open Recruitment Entry Form</span>
@@ -268,7 +270,7 @@ export default function CareersPage() {
               </span>
             </p>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center justify-center sm:justify-end gap-2.5 shrink-0">
               <a
                 href="https://x.com"
                 target="_blank"
@@ -314,12 +316,12 @@ export default function CareersPage() {
           role="dialog"
           aria-modal="true"
           aria-label="Recruitment Entry Form"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={handleCloseModal}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl rounded-2xl border border-border bg-card p-7 sm:p-9 shadow-2xl animate-in zoom-in-95 duration-200 my-8"
+            className="relative w-full max-w-2xl rounded-2xl border border-border bg-card p-5 sm:p-9 shadow-2xl animate-in zoom-in-95 duration-200 my-auto"
           >
             <button
               type="button"

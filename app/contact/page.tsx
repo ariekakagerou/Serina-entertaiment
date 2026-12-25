@@ -36,24 +36,24 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16 max-w-6xl">
+    <div className="container mx-auto px-4 py-10 sm:py-16 max-w-6xl">
       {/* Header */}
-      <div className="text-center mb-16 animate-in fade-in duration-700">
-        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-xs mb-3 block">
+      <div className="text-center mb-10 sm:mb-16 animate-in fade-in duration-700">
+        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-[11px] sm:text-xs mb-3 block">
           Global Headquarters &amp; Liaison
         </span>
-        <h1 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold mb-3 sm:mb-4 tracking-tight">
           Connect with Serina
         </h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
+        <p className="text-muted-foreground text-sm sm:text-lg max-w-2xl mx-auto font-light">
           Whether you are exploring brand alignments, media interviews, or bespoke creative campaigns, our management team is at your disposal.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start mb-14 sm:mb-20">
         {/* Contact Information & Offices */}
-        <div className="lg:col-span-5 space-y-8">
-          <div className="bg-card border border-border p-8 rounded-2xl shadow-sm space-y-6">
+        <div className="lg:col-span-5 space-y-6 sm:space-y-8">
+          <div className="bg-card border border-border p-5 sm:p-8 rounded-2xl shadow-sm space-y-5 sm:space-y-6">
             <h3 className="font-heading text-2xl font-bold">Tokyo Headquarters</h3>
             
             <div className="space-y-5 text-sm">
@@ -96,7 +96,7 @@ export default function ContactPage() {
           </div>
 
           {/* Department Directory */}
-          <div className="bg-secondary/15 border border-border p-8 rounded-2xl space-y-4">
+          <div className="bg-secondary/15 border border-border p-5 sm:p-8 rounded-2xl space-y-4">
             <h4 className="font-heading text-xl font-bold">Department Desks</h4>
             <div className="space-y-3 text-sm divide-y divide-border/50">
               <div className="pt-2">
@@ -121,7 +121,7 @@ export default function ContactPage() {
 
         {/* Contact Form */}
         <div className="lg:col-span-7">
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-10 shadow-lg">
+          <div className="bg-card border border-border rounded-2xl p-5 sm:p-8 md:p-10 shadow-lg">
             {isSuccess ? (
               <div className="text-center py-12 space-y-6 animate-in zoom-in-95 duration-500">
                 <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto">
@@ -280,7 +280,7 @@ export default function ContactPage() {
         </div>
 
         {/* Map embed */}
-        <div className="relative w-full rounded-2xl overflow-hidden border border-border shadow-lg" style={{ height: '420px' }}>
+        <div className="relative w-full h-[280px] sm:h-[380px] md:h-[420px] rounded-2xl overflow-hidden border border-border shadow-lg">
           {/* Decorative accent border */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/60 to-transparent z-10" />
 

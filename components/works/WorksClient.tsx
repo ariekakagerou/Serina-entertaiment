@@ -31,29 +31,29 @@ export default function WorksClient({ works }: { works: Work[] }) {
   );
 
   return (
-    <div className="container mx-auto px-4 py-16 max-w-7xl">
+    <div className="container mx-auto px-4 py-10 sm:py-16 max-w-7xl">
       {/* Header */}
-      <div className="text-center mb-12 animate-fade-in">
-        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-xs mb-3 block">
+      <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-[11px] sm:text-xs mb-3 block">
           Agency Selected Works &amp; Campaigns
         </span>
-        <h1 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-heading font-bold mb-3 sm:mb-4 tracking-tight">
           Client Works &amp; Highlights
         </h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
+        <p className="text-muted-foreground text-sm sm:text-lg max-w-2xl mx-auto font-light">
           Explore commercial campaigns, fashion editorials, cinematic releases, and runway showcases in our interactive 3D exhibition or editorial grid.
         </p>
       </div>
 
       {/* Category Tabs & 3D / Grid Switcher */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 pb-6 border-b border-border">
-        <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 sm:mb-12 pb-6 border-b border-border">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                 activeCategory === cat
                   ? 'bg-primary text-primary-foreground shadow-sm'
                   : 'bg-secondary text-muted-foreground hover:text-foreground'
@@ -183,12 +183,12 @@ export default function WorksClient({ works }: { works: Work[] }) {
       {/* Case Study Modal */}
       {selectedWork && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={() => setSelectedWork(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl rounded-xl border border-border bg-card overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-3xl my-auto rounded-xl border border-border bg-card overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200"
           >
             <button
               type="button"

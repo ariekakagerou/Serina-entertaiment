@@ -310,7 +310,7 @@ export default function ToriiEmblem3D() {
 
   if (webglFailed) {
     return (
-      <div className="relative w-full h-full min-h-[360px] rounded-xl border border-border bg-card/60 flex flex-col items-center justify-center p-8 text-center">
+      <div className="relative w-full h-full min-h-[260px] sm:min-h-[360px] rounded-xl border border-border bg-card/60 flex flex-col items-center justify-center p-6 sm:p-8 text-center">
         <p className="font-heading text-2xl font-bold">SERINA</p>
         <p className="font-jp text-xs text-muted-foreground mt-1 tracking-widest">
           セリナ・エンターテインメント
@@ -320,15 +320,16 @@ export default function ToriiEmblem3D() {
   }
 
   return (
-    <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px]">
+    <div className="relative w-full h-full min-h-[260px] sm:min-h-[420px]">
       <div
         ref={containerRef}
         className={`w-full h-full ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         aria-label="Interactive 3D Serina Torii-S Emblem"
       />
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-border/80 bg-background/75 backdrop-blur-md px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
-        <Rotate3d className="w-3.5 h-3.5 text-champagne" />
-        <span>Drag to Rotate 3D Emblem</span>
+      <div className="pointer-events-none absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/80 bg-background/80 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] text-muted-foreground whitespace-nowrap">
+        <Rotate3d className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-champagne shrink-0" />
+        <span className="hidden sm:inline">Drag to Rotate 3D Emblem</span>
+        <span className="sm:hidden">Drag 3D</span>
       </div>
     </div>
   );

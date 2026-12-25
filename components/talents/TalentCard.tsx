@@ -75,7 +75,7 @@ export default function TalentCard({ talent }: TalentCardProps) {
                 ? `Remove ${talent.name} from casting shortlist`
                 : `Add ${talent.name} to casting shortlist`
             }
-            className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider border transition-all cursor-pointer shrink-0 mt-0.5 ${
+            className={`inline-flex items-center justify-center gap-1 min-h-[28px] min-w-[28px] sm:min-h-0 sm:min-w-0 px-2 py-1 sm:py-0.5 text-[10px] font-semibold uppercase tracking-wider border transition-all cursor-pointer shrink-0 mt-0.5 ${
               isShortlisted
                 ? 'bg-primary text-primary-foreground border-primary'
                 : 'border-border text-muted-foreground hover:border-primary hover:text-primary'

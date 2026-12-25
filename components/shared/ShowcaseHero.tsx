@@ -57,10 +57,10 @@ export default function ShowcaseHero({
           sizes="100vw"
           className="object-cover object-[76%_28%] md:object-center opacity-85"
         />
-        {/* Left-to-Right Contrast Scrim for Crisp Editorial Legibility */}
+        {/* Contrast Scrim: vertical-friendly on mobile, left-to-right editorial on desktop */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0b0a0b] via-[#0b0a0b]/82 to-[#0b0a0b]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#0b0a0b] via-[#0b0a0b]/75 to-[#0b0a0b]/35 md:bg-gradient-to-r md:from-[#0b0a0b] md:via-[#0b0a0b]/82 md:to-[#0b0a0b]/30"
         />
         {/* Wine & Champagne Volumetric Glow */}
         <div
@@ -108,26 +108,26 @@ export default function ShowcaseHero({
       )}
 
       {/* Main Hero Content */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl pt-14 pb-32 md:pt-20 md:pb-40">
-        <div className="max-w-2xl space-y-5 animate-fade-in">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl pt-12 pb-24 sm:pt-16 sm:pb-32 md:pt-20 md:pb-40">
+        <div className="max-w-2xl space-y-4 sm:space-y-5 animate-fade-in">
           <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
               className="inline-block w-4 h-[2px] -rotate-[52deg] bg-primary"
             />
-            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-champagne">
+            <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] sm:tracking-[0.26em] text-champagne">
               {eyebrow}
             </span>
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-[56px] lg:text-[62px] font-bold leading-[1.06] tracking-tight text-white">
+          <h1 className="font-heading text-[34px] sm:text-5xl md:text-[56px] lg:text-[62px] font-bold leading-[1.08] sm:leading-[1.06] tracking-tight text-white">
             {titlePrefix}{' '}
             <span className="text-[#d65c87] italic font-normal">
               {titleHighlight}
             </span>
           </h1>
 
-          <p className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed font-light">
+          <p className="text-white/80 text-sm sm:text-lg max-w-xl leading-relaxed font-light">
             {description}
           </p>
 

@@ -298,9 +298,9 @@ export default function GlobalNetworkGlobe3D() {
   const activeHub = GLOBAL_HUBS.find((h) => h.id === selectedHubId) ?? GLOBAL_HUBS[0];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-xl border border-border bg-card p-6 sm:p-10 shadow-lg">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center rounded-xl border border-border bg-card p-4 sm:p-8 lg:p-10 shadow-lg">
       {/* Left: Interactive 3D Globe */}
-      <div className="lg:col-span-6 relative h-[340px] sm:h-[420px] rounded-2xl bg-[#0b0a0b] border border-border/60 overflow-hidden">
+      <div className="lg:col-span-6 relative h-[290px] sm:h-[380px] lg:h-[420px] rounded-2xl bg-[#0b0a0b] border border-border/60 overflow-hidden">
         {webglFailed ? (
           <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 text-white/80">
             <Globe className="w-12 h-12 text-champagne mb-3" />
@@ -335,7 +335,7 @@ export default function GlobalNetworkGlobe3D() {
         </div>
 
         {/* City Selector Buttons */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {GLOBAL_HUBS.map((hub) => {
             const active = hub.id === selectedHubId;
             return (
@@ -343,14 +343,14 @@ export default function GlobalNetworkGlobe3D() {
                 key={hub.id}
                 type="button"
                 onClick={() => focusHub(hub.id)}
-                className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                   active
                     ? 'border-primary bg-primary/10 text-foreground shadow-sm'
                     : 'border-border bg-background/60 text-muted-foreground hover:border-champagne/60 hover:text-foreground'
                 }`}
               >
-                <p className="font-heading font-bold text-base">{hub.city}</p>
-                <p className="font-jp text-[11px] text-champagne mt-0.5">{hub.jp}</p>
+                <p className="font-heading font-bold text-sm sm:text-base">{hub.city}</p>
+                <p className="font-jp text-[10px] sm:text-[11px] text-champagne mt-0.5 truncate">{hub.jp}</p>
               </button>
             );
           })}

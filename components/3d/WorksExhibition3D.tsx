@@ -47,7 +47,7 @@ export default function WorksExhibition3D({ works, onSelectWork }: WorksExhibiti
           if (e.key === 'ArrowRight') next();
         }}
         aria-label="3D Interactive Works Exhibition Carousel"
-        className="relative h-[430px] sm:h-[490px] w-full overflow-hidden rounded-xl border border-border bg-card/60 backdrop-blur-sm flex items-center justify-center select-none cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-primary"
+        className="relative h-[380px] sm:h-[490px] w-full overflow-hidden rounded-xl border border-border bg-card/60 backdrop-blur-sm flex items-center justify-center select-none cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-primary"
       >
         {/* Subtle Radial Floor Lighting */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-[radial-gradient(ellipse_at_bottom,rgba(166,48,91,0.22),transparent_70%)]" />
@@ -86,7 +86,7 @@ export default function WorksExhibition3D({ works, onSelectWork }: WorksExhibiti
                   pointerEvents: visible ? 'auto' : 'none',
                   transition: 'all 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
-                className={`absolute w-[290px] sm:w-[400px] rounded-2xl overflow-hidden border bg-card shadow-2xl cursor-pointer ${
+                className={`absolute w-[244px] sm:w-[400px] rounded-2xl overflow-hidden border bg-card shadow-2xl cursor-pointer ${
                   isCenter
                     ? 'border-champagne/60 shadow-[0_24px_60px_rgba(0,0,0,0.45)]'
                     : 'border-border/60'
@@ -132,23 +132,24 @@ export default function WorksExhibition3D({ works, onSelectWork }: WorksExhibiti
           type="button"
           onClick={prev}
           aria-label="Previous campaign in 3D stage"
-          className="absolute left-3 sm:left-6 z-30 w-11 h-11 rounded-full bg-background/80 backdrop-blur-md border border-border hover:border-primary flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute left-1.5 sm:left-6 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-background/85 backdrop-blur-md border border-border hover:border-primary flex items-center justify-center transition-colors cursor-pointer"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
         <button
           type="button"
           onClick={next}
           aria-label="Next campaign in 3D stage"
-          className="absolute right-3 sm:right-6 z-30 w-11 h-11 rounded-full bg-background/80 backdrop-blur-md border border-border hover:border-primary flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute right-1.5 sm:right-6 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-background/85 backdrop-blur-md border border-border hover:border-primary flex items-center justify-center transition-colors cursor-pointer"
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
 
-        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full bg-background/80 backdrop-blur-md border border-border px-3.5 py-1 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-          <Rotate3d className="w-3.5 h-3.5 text-champagne" />
-          <span>Drag or Click Side Cards · 0{safeActive + 1} / 0{total}</span>
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 sm:gap-2 rounded-full bg-background/85 backdrop-blur-md border border-border px-3 sm:px-3.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-muted-foreground whitespace-nowrap">
+          <Rotate3d className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-champagne shrink-0" />
+          <span className="hidden sm:inline">Drag or Click Side Cards · </span>
+          <span>0{safeActive + 1} / 0{total}</span>
         </div>
       </div>
 

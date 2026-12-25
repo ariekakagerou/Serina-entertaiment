@@ -24,8 +24,8 @@ export default async function NewsArticlePage({
       : [article.content];
 
   return (
-    <article className="container mx-auto px-4 py-14 max-w-4xl">
-      <div className="mb-8 flex items-center justify-between">
+    <article className="container mx-auto px-4 py-10 sm:py-14 max-w-4xl">
+      <div className="mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/news"
           className="text-xs uppercase tracking-widest font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
@@ -76,7 +76,7 @@ export default async function NewsArticlePage({
         ))}
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-champagne mb-1">
             Press &amp; Talent Inquiries
@@ -85,14 +85,14 @@ export default async function NewsArticlePage({
             Need Press Stills or Interview Scheduling?
           </p>
         </div>
-        <div className="flex gap-3">
-          <Link href="/contact">
-            <Button variant="outline" className="rounded-full text-xs uppercase tracking-widest cursor-pointer">
+        <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+          <Link href="/contact" className="w-full sm:w-auto">
+            <Button variant="outline" className="w-full sm:w-auto rounded-full text-xs uppercase tracking-widest cursor-pointer">
               <Share2 className="w-3.5 h-3.5 mr-2" /> Press Office
             </Button>
           </Link>
-          <Link href="/booking">
-            <Button className="bg-primary text-primary-foreground rounded-full text-xs uppercase tracking-widest cursor-pointer">
+          <Link href="/booking" className="w-full sm:w-auto">
+            <Button className="w-full sm:w-auto bg-primary text-primary-foreground rounded-full text-xs uppercase tracking-widest cursor-pointer">
               Book Talent
             </Button>
           </Link>

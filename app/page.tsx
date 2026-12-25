@@ -25,11 +25,11 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex flex-col gap-20 pb-20">
+      <div className="flex flex-col gap-14 sm:gap-20 pb-16 sm:pb-20">
         <Hero featuredTalents={featuredTalents} />
 
         {/* Client Partners Marquee */}
-        <section className="border-y border-border bg-card/40 py-5 overflow-hidden -mt-20">
+        <section className="border-y border-border bg-card/40 py-4 sm:py-5 overflow-hidden -mt-14 sm:-mt-20">
           <div className="animate-marquee items-center gap-12 whitespace-nowrap">
             {[...CLIENT_PARTNERS, ...CLIENT_PARTNERS].map((brand, idx) => (
               <div key={idx} className="inline-flex items-center gap-12 px-4">
@@ -44,7 +44,7 @@ export default async function Home() {
 
         {/* Works Showcase (Editorial Category-Badge Card Grid) */}
         <section className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-10 border-b border-border">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 mb-8 sm:mb-10 border-b border-border">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne block mb-2">
                 Selected Productions · 実績アーカイブ
@@ -53,10 +53,10 @@ export default async function Home() {
                 Works
               </h2>
             </div>
-            <Link href="/works" className="shrink-0">
+            <Link href="/works" className="shrink-0 w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
+                className="w-full sm:w-auto rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
               >
                 Enter 3D Works Exhibition <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>
@@ -115,7 +115,7 @@ export default async function Home() {
 
         {/* Featured Talent Roster */}
         <section className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-8 border-b border-border">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-border">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne block mb-2">
                 Exclusive Representation · 専属タレント
@@ -123,14 +123,14 @@ export default async function Home() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold uppercase tracking-[0.14em]">
                 Talent
               </h2>
-              <p className="text-muted-foreground max-w-xl mt-3 text-sm sm:text-base font-light">
+              <p className="text-muted-foreground max-w-xl mt-2.5 sm:mt-3 text-sm sm:text-base font-light">
                 Curated models and dramatic actresses embodying poised sophistication for luxury campaigns and international cinema.
               </p>
             </div>
-            <Link href="/talents" className="shrink-0">
+            <Link href="/talents" className="shrink-0 w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
+                className="w-full sm:w-auto rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
               >
                 View Full Roster <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>
@@ -142,7 +142,7 @@ export default async function Home() {
 
         {/* Latest News Dispatches */}
         <section className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-foreground">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-foreground">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne block mb-2">
                 Latest Dispatches · お知らせ
@@ -151,10 +151,10 @@ export default async function Home() {
                 News
               </h2>
             </div>
-            <Link href="/news" className="shrink-0">
+            <Link href="/news" className="shrink-0 w-full sm:w-auto">
               <Button
                 variant="outline"
-                className="rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
+                className="w-full sm:w-auto rounded-none border-foreground/30 hover:border-primary text-xs uppercase tracking-[0.2em] px-6 cursor-pointer"
               >
                 View All News <ArrowRight className="w-3.5 h-3.5 ml-2" />
               </Button>

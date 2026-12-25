@@ -108,12 +108,12 @@ export default function JoinPage() {
       />
 
       {/* Overlapping Two-Column Showcase Layout */}
-      <section className="container relative z-20 mx-auto px-4 sm:px-6 max-w-6xl -mt-20 md:-mt-24 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <section className="container relative z-20 mx-auto px-4 sm:px-6 max-w-6xl -mt-14 sm:-mt-20 md:-mt-24 pb-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           {/* Left Column: Agency Advantage & Eligibility Standards */}
           <div className="lg:col-span-5 space-y-6">
             {/* Card 1: Why Represented by Serina */}
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-8 shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-5 sm:p-8 shadow-2xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-5 -left-6 flex gap-2 rotate-[34deg] opacity-55"
@@ -158,7 +158,7 @@ export default function JoinPage() {
             </div>
 
             {/* Card 2: Preparation & Legal Protection */}
-            <div className="rounded-2xl border border-border bg-card p-7 shadow-sm space-y-4">
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-7 shadow-sm space-y-4">
               <div className="flex items-center gap-2.5">
                 <Camera className="w-5 h-5 text-primary shrink-0" />
                 <h3 className="font-heading text-lg font-bold">
@@ -205,7 +205,7 @@ export default function JoinPage() {
 
           {/* Right Column: Promotional Audition Campaign Showcase */}
           <div id="audition-showcase" className="lg:col-span-7 scroll-mt-24">
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-9 shadow-2xl space-y-7">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-5 sm:p-9 shadow-2xl space-y-6 sm:space-y-7">
               {/* Ambient Luxury Spotlight Glow */}
               <div
                 aria-hidden="true"
