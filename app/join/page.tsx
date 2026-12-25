@@ -1,402 +1,319 @@
-'use client';
-
-import React, { useState } from 'react';
-import { 
-  CheckCircle2, 
-  Ruler, 
-  Camera, 
-  ShieldCheck, 
-  Award,
+import React from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Camera,
+  CheckCircle2,
+  Clapperboard,
+  Gem,
   Globe,
-  Send
+  Mail,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Star,
 } from 'lucide-react';
-import { InstagramIcon } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
+import ShowcaseHero from '@/components/shared/ShowcaseHero';
+import ShowcaseFeatureGrid from '@/components/shared/ShowcaseFeatureGrid';
+
+const REPRESENTATION_PILLARS = [
+  {
+    icon: Globe,
+    title: 'International Placement',
+    description: 'Global opportunities in Tokyo, Paris, and Milan.',
+  },
+  {
+    icon: Gem,
+    title: 'Personalized Management',
+    description: 'Dedicated support and roadmaps for your career.',
+  },
+  {
+    icon: Clapperboard,
+    title: 'High-Value Bookings',
+    description: 'Work with top-tier luxury brands & productions.',
+  },
+];
+
+const SCOUTING_DIVISIONS = [
+  {
+    icon: Sparkles,
+    title: 'High-Fashion & Runway',
+    badge: 'Tokyo · Paris · Milan',
+    description:
+      'Editorial models ready for luxury couture runways, magazine spreads, and international showroom representation.',
+  },
+  {
+    icon: Camera,
+    title: 'Beauty & Luxury Commercial',
+    badge: 'Print · TVC · OOH',
+    description:
+      'Expressive campaign faces for flagship skincare houses, fine jewelry, and Shibuya/Ginza billboard debuts.',
+  },
+  {
+    icon: Clapperboard,
+    title: 'Cinema & Dramatic Acting',
+    badge: 'Film · Streaming · Stage',
+    description:
+      'Poised dramatic talent for feature motion pictures, prime-time television series, and prestigious film festivals.',
+  },
+  {
+    icon: Star,
+    title: 'New Face Development',
+    badge: 'Ages 16–28 · All Levels',
+    description:
+      'Zero prior agency experience required. Selected newcomers receive complete runway, slating, and media coaching.',
+  },
+];
+
+const SELECTION_STEPS = [
+  {
+    step: '01',
+    title: 'Portfolio Screening',
+    detail: 'Share natural-light photos and a brief profile—reviewed weekly by our Tokyo scouts.',
+  },
+  {
+    step: '02',
+    title: 'Ginza Private Audition',
+    detail: 'Shortlisted finalists are invited for studio polaroids, camera slating & career consultation.',
+  },
+  {
+    step: '03',
+    title: 'Roster Signing & Debut',
+    detail: 'Receive custom 3D Comp Card production, bespoke coaching, and global client introductions.',
+  },
+];
+
+const PHOTO_GUIDELINES = [
+  'Natural daylight photography with minimal or no makeup.',
+  'Include at least 1 clear close-up portrait and 1 full-body profile.',
+  'Simple fitted silhouette (tank top & fitted denim or leggings).',
+  'No beauty filters, heavy retouching, or sunglasses.',
+];
 
 export default function JoinPage() {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    romajiName: '',
-    age: '',
-    email: '',
-    phone: '',
-    location: '',
-    category: 'High-Fashion Model',
-    height: '',
-    bust: '',
-    waist: '',
-    hips: '',
-    shoes: '',
-    instagram: '',
-    portfolioUrl: '',
-    experience: '',
-    motivation: '',
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setIsSubmitting(false);
-    setIsSuccess(true);
-  };
-
   return (
-    <div className="container mx-auto px-4 py-16 max-w-6xl">
-      {/* Header */}
-      <div className="text-center mb-16 animate-in fade-in duration-700">
-        <span className="text-champagne font-semibold tracking-[0.25em] uppercase text-xs mb-3 block">
-          Official Scouting &amp; Auditions
-        </span>
-        <h1 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tight">
-          Join the Serina Roster
-        </h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
-          We are continuously scouting exceptional new faces and experienced female models and actresses ready to break into international campaigns and cinema.
-        </p>
-      </div>
+    <div className="flex flex-col w-full bg-background text-foreground">
+      {/* Editorial Hero Banner */}
+      <ShowcaseHero
+        eyebrow="Official Scouting & Auditions"
+        jpLabel="新人オーディション · 東京"
+        titlePrefix="Join the"
+        titleHighlight="Serina Roster"
+        description="Step onto Tokyo, Paris, and Milan stages. We are continuously scouting exceptional new faces and experienced female models and actresses ready for global campaigns and cinema."
+        ctaLabel="Explore Audition Call"
+        targetId="audition-showcase"
+        backgroundImage="/serina_audition_hero.jpg"
+        backgroundAlt="Serina Entertainment Official Scouting & Auditions"
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
-        {/* Left Side: Agency Advantages & Scouting Criteria */}
-        <div className="lg:col-span-5 space-y-8">
-          <div className="bg-card border border-border p-8 rounded-2xl shadow-sm space-y-6">
-            <h3 className="font-heading text-2xl font-bold">Why Represented by Serina?</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Unlike mass-roster talent mills, Serina accepts a strictly limited number of talents to ensure dedicated manager focus, personalized career roadmaps, and high-value bookings.
-            </p>
-
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-full bg-primary/10 text-primary mt-1">
-                  <Globe className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm">International Placement</h4>
-                  <p className="text-xs text-muted-foreground">Direct placement opportunities in Tokyo, Paris, and Milan fashion weeks and international co-productions.</p>
-                </div>
+      {/* Overlapping Two-Column Showcase Layout */}
+      <section className="container relative z-20 mx-auto px-4 sm:px-6 max-w-6xl -mt-20 md:-mt-24 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Agency Advantage & Eligibility Standards */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Card 1: Why Represented by Serina */}
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-8 shadow-2xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-5 -left-6 flex gap-2 rotate-[34deg] opacity-55"
+              >
+                <span className="w-24 h-2 bg-primary/20" />
+                <span className="w-20 h-1 bg-champagne/25 mt-0.5" />
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-full bg-primary/10 text-primary mt-1">
-                  <Award className="w-4 h-4" />
+              <div className="relative z-10 space-y-5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/12 border border-primary/25 text-primary flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <h2 className="font-heading text-2xl sm:text-[26px] font-bold leading-tight">
+                    Why Represented by Serina?
+                  </h2>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-sm">Professional Development</h4>
-                  <p className="text-xs text-muted-foreground">Comprehensive training in high-fashion runway, camera slating, script analysis, and media decorum.</p>
+
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Unlike mass-roster talent mills, Serina accepts a strictly limited number of talents to ensure dedicated manager focus, personalized career roadmaps, and high-value bookings.
+                </p>
+
+                <div className="border-t border-border/80 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  {REPRESENTATION_PILLARS.map((pillar) => {
+                    const Icon = pillar.icon;
+                    return (
+                      <div key={pillar.title} className="space-y-2">
+                        <div className="w-9 h-9 rounded-full bg-primary/12 border border-primary/25 text-primary flex items-center justify-center">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <h3 className="font-semibold text-xs sm:text-[13px] leading-snug text-foreground">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          {pillar.description}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
+            </div>
 
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-full bg-primary/10 text-primary mt-1">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm">Legal & Welfare Protection</h4>
-                  <p className="text-xs text-muted-foreground">Clear contract terms, strict non-disclosure protections, and comprehensive on-set safety protocols.</p>
+            {/* Card 2: Preparation & Legal Protection */}
+            <div className="rounded-2xl border border-border bg-card p-7 shadow-sm space-y-4">
+              <div className="flex items-center gap-2.5">
+                <Camera className="w-5 h-5 text-primary shrink-0" />
+                <h3 className="font-heading text-lg font-bold">
+                  Audition Preparation Standards
+                </h3>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Before attending an audition or sending your scouting portfolio, keep these studio standards in mind:
+              </p>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                {PHOTO_GUIDELINES.map((item, idx) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span
+                      className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                        idx === PHOTO_GUIDELINES.length - 1
+                          ? 'bg-primary'
+                          : 'bg-champagne'
+                      }`}
+                    />
+                    <span
+                      className={
+                        idx === PHOTO_GUIDELINES.length - 1
+                          ? 'font-semibold text-foreground'
+                          : ''
+                      }
+                    >
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-4 border-t border-border/70 flex items-start gap-3">
+                <ShieldCheck className="w-4 h-4 text-champagne mt-0.5 shrink-0" />
+                <div className="text-xs text-muted-foreground leading-relaxed">
+                  <span className="font-semibold text-foreground block mb-0.5">
+                    Zero Upfront Fees &amp; Welfare Protection
+                  </span>
+                  All coaching, comp cards, and contract terms operate transparently with full NDA and on-set chaperone safeguards.
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-secondary/15 border border-border p-8 rounded-2xl space-y-4">
-            <h4 className="font-heading text-lg font-bold flex items-center gap-2">
-              <Camera className="w-5 h-5 text-primary" /> Audition Photo Guidelines
-            </h4>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Please ensure your portfolio photos follow these scouting standards:
-            </p>
-            <ul className="text-xs space-y-2 text-muted-foreground list-disc list-inside">
-              <li>Natural daylight photography with minimal or no makeup.</li>
-              <li>Include at least 1 clear close-up portrait and 1 full-body profile.</li>
-              <li>Fitted clothing (simple black/white tank top and fitted denim/leggings).</li>
-              <li><strong className="text-foreground">No beauty filters, heavy retouching, or sunglasses.</strong></li>
-            </ul>
-          </div>
-        </div>
+          {/* Right Column: Promotional Audition Campaign Showcase */}
+          <div id="audition-showcase" className="lg:col-span-7 scroll-mt-24">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 backdrop-blur-xl p-7 sm:p-9 shadow-2xl space-y-7">
+              {/* Ambient Luxury Spotlight Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/10 blur-3xl"
+              />
 
-        {/* Right Side: Audition Application Form */}
-        <div className="lg:col-span-7">
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-10 shadow-lg">
-            {isSuccess ? (
-              <div className="text-center py-12 space-y-6 animate-in zoom-in-95 duration-500">
-                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-10 h-10" />
+              {/* Campaign Header */}
+              <div className="relative z-10 space-y-3 border-b border-border/80 pb-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-primary/12 border border-primary/25 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    2026–2027 Open Audition Call
+                  </span>
+                  <span className="font-jp text-xs tracking-[0.2em] text-champagne">
+                    専属モデル・女優募集
+                  </span>
                 </div>
-                <h3 className="text-3xl font-heading font-bold">Application Submitted</h3>
-                <p className="text-muted-foreground max-w-md mx-auto text-sm leading-relaxed">
-                  Thank you, <span className="font-semibold text-foreground">{formData.fullName}</span>. Your scouting profile has been submitted directly to the Serina Executive Scouting Board.
+
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold leading-tight">
+                  Your Debut on Global Runways &amp; Silver Screens
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Every iconic career starts with a single moment of discovery. Join Serina Entertainment&apos;s boutique roster for direct access to luxury fashion houses, international film directors, and dedicated Tokyo management.
                 </p>
-                <div className="bg-secondary/20 p-4 rounded-xl text-xs text-muted-foreground max-w-md mx-auto">
-                  Our scouts review submissions weekly. If your profile matches our active client briefs, our team will invite you for a formal agency meeting at our Tokyo headquarters.
-                </div>
-                <div className="pt-4">
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setIsSuccess(false);
-                      setFormData({
-                        fullName: '',
-                        romajiName: '',
-                        age: '',
-                        email: '',
-                        phone: '',
-                        location: '',
-                        category: 'High-Fashion Model',
-                        height: '',
-                        bust: '',
-                        waist: '',
-                        hips: '',
-                        shoes: '',
-                        instagram: '',
-                        portfolioUrl: '',
-                        experience: '',
-                        motivation: '',
-                      });
-                    }}
-                  >
-                    Submit Another Profile
-                  </Button>
+              </div>
+
+              {/* Divisions Actively Scouting */}
+              <ShowcaseFeatureGrid
+                label="Divisions Actively Scouting"
+                trailingLabel="Tokyo · Paris · Milan"
+                items={SCOUTING_DIVISIONS.map((division) => {
+                  const Icon = division.icon;
+                  return {
+                    icon: <Icon className="w-4 h-4" />,
+                    title: division.title,
+                    badge: division.badge,
+                    description: division.description,
+                  };
+                })}
+              />
+
+              {/* 3-Step Journey */}
+              <div className="relative z-10 border-t border-border/80 pt-6 space-y-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground block">
+                  How the Audition Journey Works
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {SELECTION_STEPS.map((item) => (
+                    <div
+                      key={item.step}
+                      className="rounded-xl border border-border/80 bg-secondary/35 p-4 space-y-1.5"
+                    >
+                      <span className="font-mono text-xs font-bold text-primary">
+                        STEP {item.step}
+                      </span>
+                      <h4 className="font-semibold text-sm text-foreground">
+                        {item.title}
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <h3 className="text-2xl font-heading font-bold mb-1">Talent Application Form</h3>
-                  <p className="text-xs text-muted-foreground">All details remain strictly confidential under agency privacy policy.</p>
+
+              {/* Perks Banner + Promotional CTAs */}
+              <div className="relative z-10 border-t border-border/80 pt-6 space-y-5">
+                <div className="rounded-xl border border-champagne/35 bg-champagne/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <span className="inline-flex items-center gap-2 font-medium text-foreground">
+                    <CheckCircle2 className="w-4 h-4 text-champagne shrink-0" />
+                    Full Coaching, Studio Polaroids &amp; 3D Comp Card Provided
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+                    <MapPin className="w-3.5 h-3.5 text-primary" /> Ginza HQ, Tokyo
+                  </span>
                 </div>
 
-                {/* Section 1: Personal Info */}
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Full Name (Kanji / Native) *
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="e.g. 田中 葵 / Aoi Tanaka"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Age *
-                      </label>
-                      <input
-                        required
-                        type="number"
-                        min="16"
-                        max="35"
-                        placeholder="e.g. 21"
-                        value={formData.age}
-                        onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Email Address *
-                      </label>
-                      <input
-                        required
-                        type="email"
-                        placeholder="you@email.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Phone / WhatsApp *
-                      </label>
-                      <input
-                        required
-                        type="tel"
-                        placeholder="+81 90-xxxx-xxxx"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Current City & Prefecture *
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="e.g. Tokyo, Shibuya-ku"
-                        value={formData.location}
-                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Representation Category *
-                      </label>
-                      <select
-                        value={formData.category}
-                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      >
-                        <option value="High-Fashion Model">High-Fashion / Editorial Model</option>
-                        <option value="Commercial & Beauty Model">Commercial & Beauty Model</option>
-                        <option value="Dramatic Actress">Dramatic Actress (Cinema & TV)</option>
-                        <option value="Both Model & Actress">Dual Representation (Model & Actress)</option>
-                      </select>
-                    </div>
-                  </div>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/contact" className="flex-1">
+                    <Button className="w-full h-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-primary/25 cursor-pointer flex items-center justify-center gap-2">
+                      <Mail className="w-4 h-4" />
+                      <span>Contact Scouting Desk</span>
+                    </Button>
+                  </Link>
+                  <Link href="/talents" className="flex-1">
+                    <Button
+                      variant="outline"
+                      className="w-full h-12 rounded-full border-border hover:border-primary text-xs sm:text-sm uppercase tracking-wider font-semibold cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <span>Meet Current Roster</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
                 </div>
 
-                {/* Section 2: Physical Specs (Industry Essential) */}
-                <div className="border-t border-border pt-6">
-                  <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-2">
-                    <Ruler className="w-4 h-4 text-primary" /> Physical Measurements (cm)
-                  </h4>
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-muted-foreground">Height *</label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="172cm"
-                        value={formData.height}
-                        onChange={(e) => setFormData({ ...formData, height: e.target.value })}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-input bg-background"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-muted-foreground">Bust *</label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="82cm"
-                        value={formData.bust}
-                        onChange={(e) => setFormData({ ...formData, bust: e.target.value })}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-input bg-background"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-muted-foreground">Waist *</label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="58cm"
-                        value={formData.waist}
-                        onChange={(e) => setFormData({ ...formData, waist: e.target.value })}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-input bg-background"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] text-muted-foreground">Hips *</label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="86cm"
-                        value={formData.hips}
-                        onChange={(e) => setFormData({ ...formData, hips: e.target.value })}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-input bg-background"
-                      />
-                    </div>
-                    <div className="space-y-1 col-span-2 sm:col-span-1">
-                      <label className="text-[11px] text-muted-foreground">Shoe (cm) *</label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="24.5cm"
-                        value={formData.shoes}
-                        onChange={(e) => setFormData({ ...formData, shoes: e.target.value })}
-                        className="w-full px-3 py-2 text-sm rounded-lg border border-input bg-background"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Section 3: Digital Presence & Photos */}
-                <div className="border-t border-border pt-6 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                        <InstagramIcon className="w-3.5 h-3.5 text-primary" /> Instagram Handle
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="@yourhandle"
-                        value={formData.instagram}
-                        onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Portfolio / Cloud Link (Google Drive, Dropbox) *
-                      </label>
-                      <input
-                        required
-                        type="url"
-                        placeholder="https://drive.google.com/..."
-                        value={formData.portfolioUrl}
-                        onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Prior Experience & Career Goals *
-                    </label>
-                    <textarea
-                      required
-                      rows={3}
-                      placeholder="Share your modeling/acting background, language proficiencies, and what you aspire to achieve with Serina Entertainment."
-                      value={formData.motivation}
-                      onChange={(e) => setFormData({ ...formData, motivation: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-                    />
-                  </div>
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-medium text-base rounded-lg transition-all flex items-center justify-center gap-2"
-                >
-                  {isSubmitting ? (
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Submit Audition Application</span>
-                    </>
-                  )}
-                </Button>
                 <p className="text-center text-xs text-muted-foreground">
-                  Submissions are confidential. Candidates under 18 must have parental/guardian consent prior to formal signing.
+                  Direct Scouting Desk:{' '}
+                  <span className="font-mono text-foreground">
+                    auditions@serina-ent.jp
+                  </span>{' '}
+                  · Candidates under 18 require guardian consent.
                 </p>
-              </form>
-            )}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -17,7 +17,7 @@ export const NAV_LINKS = [
   { label: 'Company', href: '/about' },
   { label: 'Audition', href: '/join' },
   { label: 'Casting', href: '/booking' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Careers', href: '/careers' },
 ];
 
 export const CATEGORIES = ['All', 'Model', 'Actress'];
